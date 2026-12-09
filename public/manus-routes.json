@@ -1,0 +1,17 @@
+{
+  "routes": [
+    { "path": "/", "title": "MegaRyse — Transform Your Future with World-Class Education" },
+    { "path": "/about", "title": "About MegaRyse EduCntr" },
+    { "path": "/universities", "title": "Our Associated Universities | MegaRyse" },
+    { "path": "/universities/vit-online", "title": "Vellore Institute of Technology (VIT) | MegaRyse" },
+    { "path": "/universities/nmims-university", "title": "NMIMS Online Programs | MegaRyse" },
+    { "path": "/universities/manipal-university-jaipur", "title": "Manipal University Jaipur (MUJ) | MegaRyse" },
+    { "path": "/universities/sikkim-manipal-university", "title": "Sikkim Manipal University (SMU) | MegaRyse" },
+    { "path": "/universities/amity-university", "title": "Amity University Online | MegaRyse" },
+    { "path": "/universities/dy-patil-pune", "title": "Dr. D. Y. Patil Vidyapeeth, Pune | MegaRyse" },
+    { "path": "/universities/bennet-university", "title": "Bennet University | MegaRyse" },
+    { "path": "/courses", "title": "Online Courses & Programs | MegaRyse" },
+    { "path": "/careers", "title": "Careers at MegaRyse EduCntr" },
+    { "path": "/contact", "title": "Contact MegaRyse | Get Free Counselling" }
+  ]
+}
