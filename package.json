@@ -12,6 +12,5 @@
     "@vitejs/plugin-basic-ssl": "latest",
     "gsap": "latest",
     "vite": "latest"
-  },
-  "devDependencies": {}
+  }
 }

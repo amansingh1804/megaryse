@@ -207,6 +207,22 @@ app.innerHTML = `
       </a>
     </div>
 
+    <div class="scholarship-alert-wrap" id="scholarship-alert-wrap">
+      <div class="scholarship-bell-shell">
+        <button type="button" class="scholarship-bell-btn" id="scholarship-bell-btn" aria-label="Scholarship Alert — Open scholarship enquiry form">
+          <span class="scholarship-bell-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"></path>
+              <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+            </svg>
+            <span class="scholarship-bell-dot"></span>
+          </span>
+          <span class="scholarship-bell-label">Scholarship Alert</span>
+        </button>
+        <button type="button" class="scholarship-bell-close" id="scholarship-bell-close" aria-label="Remove scholarship alert" title="Remove">×</button>
+      </div>
+    </div>
+
     <div class="modal-backdrop" id="modal-root" hidden aria-hidden="true"></div>
   </div>
 `;
@@ -282,12 +298,13 @@ window.addEventListener("keydown", (event) => {
   }
 });
 
-function openEnquireModal(preselectedCourse = "") {
+function openEnquireModal(preselectedCourse = "", modalMeta = null) {
+  const eyebrowText = modalMeta?.eyebrow || "Free Counselling";
   openModal(`
     <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="enquire-modal-title">
       <div class="modal-header">
         <div>
-          <span class="eyebrow" style="color:var(--lime)">Free Counselling</span>
+          <span class="eyebrow" style="color:var(--lime)">${eyebrowText}</span>
           <h3 id="enquire-modal-title">Still wondering which course is right for you?</h3>
           <p>Tell us a bit about yourself and we'll help you find the best fit.</p>
         </div>
@@ -605,12 +622,9 @@ function initAnimations(isHome) {
       .from(".hero-subtitle, .hero-actions, .hero-meta", { y: 22, opacity: 0, stagger: 0.08, duration: 0.5 }, "-=0.35")
       .from(".hero-art", { x: 50, rotation: 3, opacity: 0, duration: 0.85 }, "-=0.7");
 
-    gsap.to(".note-one", { y: -10, rotation: 14, duration: 2.8, repeat: -1, yoyo: true, ease: "sine.inOut" });
-    gsap.to(".note-two", { y: 10, rotation: -14, duration: 3.2, repeat: -1, yoyo: true, ease: "sine.inOut" });
-    gsap.to(".starburst", { rotation: 360, duration: 15, repeat: -1, ease: "none" });
     gsap.to(".ticker-track", { xPercent: -30, duration: 18, repeat: -1, ease: "none" });
     gsap.to(".hero-art", {
-      y: -30,
+      y: -18,
       ease: "none",
       scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: 1 }
     });
@@ -939,8 +953,12 @@ function renderCurrentRoute(scrollToTop = true) {
   const url = new URL(window.location.href);
   const pathname = url.pathname.replace(/\/$/, "") || "/";
   const uniParam = url.searchParams.get("university");
-  if (pathname === "/courses" && uniParam !== null) {
-    currentCourseUniSlug = uniParam;
+  const catParam = url.searchParams.get("category");
+  if (pathname === "/courses") {
+    if (uniParam !== null) currentCourseUniSlug = uniParam;
+    if (catParam !== null && ["all", "undergraduate", "postgraduate", "professional"].includes(catParam)) {
+      currentCourseFilter = catParam;
+    }
   }
 
   let html = "";
@@ -1023,12 +1041,42 @@ mobileDrawer?.addEventListener("click", (event) => {
 });
 
 const floatingActions = document.querySelector(".floating-actions");
+const scholarshipWrap = document.querySelector("#scholarship-alert-wrap");
+const scholarshipBellBtn = document.querySelector("#scholarship-bell-btn");
+const scholarshipCloseBtn = document.querySelector("#scholarship-bell-close");
+
+try {
+  if (sessionStorage.getItem("megaryse_scholarship_dismissed") === "1") {
+    scholarshipWrap?.remove();
+  }
+} catch {
+  // ignore storage errors
+}
+
+scholarshipBellBtn?.addEventListener("click", () => {
+  openEnquireModal("", { eyebrow: "Scholarship Alert · Free Counselling" });
+});
+
+scholarshipCloseBtn?.addEventListener("click", (event) => {
+  event.stopPropagation();
+  try {
+    sessionStorage.setItem("megaryse_scholarship_dismissed", "1");
+  } catch {
+    // ignore storage errors
+  }
+  if (scholarshipWrap) {
+    scholarshipWrap.classList.add("is-removed");
+    window.setTimeout(() => scholarshipWrap.remove(), 220);
+  }
+});
+
 const ticketFooterEl = document.querySelector("#mega-ticket-footer");
-if (floatingActions && ticketFooterEl && typeof IntersectionObserver !== "undefined") {
+if (ticketFooterEl && typeof IntersectionObserver !== "undefined") {
   const footerObserver = new IntersectionObserver(
     (entries) => {
       const visible = entries.some((entry) => entry.isIntersecting);
-      floatingActions.classList.toggle("is-footer-hidden", visible);
+      floatingActions?.classList.toggle("is-footer-hidden", visible);
+      document.querySelector("#scholarship-alert-wrap")?.classList.toggle("is-footer-hidden", visible);
     },
     { threshold: 0.2 }
   );

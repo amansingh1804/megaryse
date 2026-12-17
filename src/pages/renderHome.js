@@ -5,8 +5,7 @@ import {
   COURSES,
   UNIVERSITIES,
   TESTIMONIALS,
-  CATEGORY_MAP,
-  getYearsExperience
+  CATEGORY_MAP
 } from "../data/megaryseData.js";
 
 const FEATURED_HOME_COURSES = COURSES.slice(0, 6);
@@ -39,19 +38,49 @@ export function renderHomePage() {
             <p><strong>10,000+ professionals upskilled</strong><br />across 7 premier online universities.</p>
           </div>
         </div>
-        <div class="hero-art" aria-label="MegaRyse accredited online education showcase">
-          <div class="starburst" aria-hidden="true">✳</div>
-          <div class="orbit orbital">
-            <div class="orbit-core orbit-photo-core">
-              <img src="${SITE_INFO.assets.hero}" alt="3D graduation cap, academic books, diploma scroll, and global education globe" />
+        <div class="hero-art" aria-label="MegaRyse accredited education showcase">
+          <div class="hero-edu-stage">
+            <div class="hero-edu-card" id="hero-edu-card">
+              <div class="hero-edu-top">
+                <span class="hero-edu-tag"><i></i> UGC-ENTITLED &amp; NAAC A+</span>
+                <span class="hero-edu-badge">2026 BATCH</span>
+              </div>
+
+              <div class="hero-edu-media">
+                <img src="${SITE_INFO.assets.hero}" alt="Graduation cap, stacked academic books, diploma scroll, and globe representing online degrees" />
+                <div class="hero-edu-caption">
+                  <strong>Higher Education, Built Around Your Career</strong>
+                  <span>Hover to explore pathways &amp; university benefits</span>
+                </div>
+              </div>
+
+              <div class="hero-edu-links">
+                <a class="hero-edu-pill" href="/courses?category=postgraduate" data-route>
+                  <span class="pill-main">MBA · MCA · M.Sc</span>
+                  <span class="pill-hover">Postgraduate Degrees ↗</span>
+                </a>
+                <a class="hero-edu-pill" href="/courses?category=professional" data-route>
+                  <span class="pill-main">IITD · IIMK Certs</span>
+                  <span class="pill-hover">Executive Programs ↗</span>
+                </a>
+                <a class="hero-edu-pill" href="/courses?category=undergraduate" data-route>
+                  <span class="pill-main">BBA · BCA · B.Com</span>
+                  <span class="pill-hover">Undergraduate Degrees ↗</span>
+                </a>
+              </div>
             </div>
-            <div class="orbit-note note-one">UGC<br />ENTITLED</div>
-            <div class="orbit-note note-two">NO-COST<br />EMI</div>
-            <div class="orbit-note note-three">↗</div>
-          </div>
-          <div class="hero-stat">
-            <strong><span class="counter" data-target="${getYearsExperience()}">0</span>+</strong>
-            <span>Years Experience</span>
+
+            <a class="hero-hover-card is-top-right" href="/universities" data-route>
+              <strong class="hhc-title">20+ Top Universities</strong>
+              <span class="hhc-default">NAAC A+ Accredited Partners</span>
+              <span class="hhc-reveal">VIT · Amity · Manipal · NMIMS ↗</span>
+            </a>
+
+            <button type="button" class="hero-hover-card is-bottom-left" data-open-enquire>
+              <strong class="hhc-title">0% No-Cost EMI</strong>
+              <span class="hhc-default">Flexible Monthly Plans</span>
+              <span class="hhc-reveal">Check Scholarship &amp; EMI ↗</span>
+            </button>
           </div>
         </div>
       </div>
