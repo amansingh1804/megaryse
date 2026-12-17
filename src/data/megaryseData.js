@@ -1,29 +1,29 @@
 export const SITE_INFO = {
   brandName: "MegaRyse EduCntr",
   shortName: "MegaRyse",
-  tagline: "Your trusted partner in higher education and career advancement.",
-  heroBadge: "Trusted by 10,000+ Students",
-  heroTitle: "Transform Your Future with World-Class Education.",
-  heroSubtitle: "Join thousands of successful professionals who chose MegaRyse for their career transformation journey.",
+  tagline: "Empowering ambitious professionals with UGC-entitled online degrees and career mentorship.",
+  heroBadge: "India's Trusted Online Degree Advisory",
+  heroTitle: "Advance your career with accredited online degrees.",
+  heroSubtitle: "Compare UGC-entitled MBA, MCA, BBA, and BCA programs across 7 NAAC A+ universities—backed by 1-on-1 guidance and zero-cost EMI.",
   location: "Bangalore, India",
-  email: "info@megaryse.com",
+  email: "careeradvisor@megaryse.com",
   hrEmail: "hr@megaryse.com",
-  phone: "+91 84318 67374",
-  phoneHref: "tel:+918431867374",
-  whatsappNumber: "+919901370886",
-  whatsappHref: "https://wa.me/919901370886",
+  phone: "+91 87480 34720",
+  phoneHref: "tel:+918748034720",
+  whatsappNumber: "+91 84318 67374",
+  whatsappHref: "https://wa.me/918431867374",
   socials: [
     { name: "Instagram", href: "https://www.instagram.com/megaryse_edcntr/" },
     { name: "LinkedIn", href: "https://www.linkedin.com/company/megaryse-educntr" },
-    { name: "WhatsApp", href: "https://wa.me/919901370886" }
+    { name: "WhatsApp", href: "https://wa.me/918431867374" }
   ],
   assets: {
-    logo: "/assets/logo.webp",
-    footerLogo: "/assets/footer-logo.webp",
-    favicon: "/assets/favicon.webp",
-    hero: "/assets/hero.webp",
+    logo: "/assets/logo.png",
+    footerLogo: "/assets/logo.png",
+    favicon: "/assets/logo.png",
+    hero: "/assets/hero-education.jpg",
     ctaBg: "/assets/cta-journey-bg.jpg",
-    team: "/assets/team.png",
+    team: "/assets/life-team.jpg",
     director: "/assets/director.webp"
   }
 };
@@ -39,17 +39,17 @@ export function getYearsExperience() {
 }
 
 export const HOME_STATS = [
-  { number: `${getYearsExperience()}+`, target: getYearsExperience(), suffix: "+", label: "Years Experience" },
-  { number: "20000+", target: 20000, suffix: "+", label: "Live Hours Delivered" },
-  { number: "10000+", target: 10000, suffix: "+", label: "Professionals Upskilled" },
-  { number: "8/10", target: 8, suffix: "/10", label: "Learners Saw Positive Career Growth" }
+  { number: "20+", target: 20, suffix: "+", label: "Universities" },
+  { number: "200+", target: 200, suffix: "+", label: "Specializations" },
+  { number: "98%", target: 98, suffix: "%", label: "Success Rate" },
+  { number: "10K", target: 10, suffix: "K", label: "Active Students" }
 ];
 
 export const ABOUT_METRICS = [
-  { number: "10k+", label: "Students Enrolled" },
-  { number: "4k+", label: "Active Students" },
-  { number: "50+", label: "Partner Universities" },
-  { number: "95%", label: "Success Rate" }
+  { number: "20+", label: "Universities" },
+  { number: "200+", label: "Specializations" },
+  { number: "98%", label: "Success Rate" },
+  { number: "10K", label: "Active Students" }
 ];
 
 export const WHY_CHOOSE_FEATURES = [
@@ -168,65 +168,43 @@ export const DIRECTOR_INFO = {
 export const MEGARYSE_EDGE = [
   {
     num: "01",
-    title: "Education Backed by Credibility",
-    description: "We don't just offer courses—we connect you with accredited programs from reputed universities, ensuring your qualification carries real academic and professional recognition.",
-    image: "/assets/edge-1.webp"
+    title: "Built for Real Careers, Not Just Certificates",
+    description: "Every program is curated to match current industry expectations, helping you gain skills that translate directly into career growth and better opportunities.",
+    image: "/assets/edge-careers.jpg"
   },
   {
     num: "02",
-    title: "Built for Real Careers, Not Just Certificates",
-    description: "Every program is curated to match current industry expectations, helping you gain skills that translate directly into career growth and better opportunities.",
-    image: "/assets/edge-2.webp"
+    title: "Designed Around Your Work Life",
+    description: "Our flexible learning model fits seamlessly into your schedule, allowing you to study without stepping away from your job or personal commitments.",
+    image: "/assets/edge-worklife.jpg"
   },
   {
     num: "03",
-    title: "Designed Around Your Work Life",
-    description: "Our flexible learning model fits seamlessly into your schedule, allowing you to study without stepping away from your job or personal commitments.",
-    image: "/assets/edge-3.webp"
+    title: "Honest Pricing, Maximum Value",
+    description: "No hidden costs, no fine print. We offer affordable programs with complete fee transparency so you can plan your education with confidence.",
+    image: "/assets/edge-pricing.jpg"
   },
   {
     num: "04",
-    title: "Honest Pricing, Maximum Value",
-    description: "No hidden costs, no fine print. We offer affordable programs with complete fee transparency so you can plan your education with confidence.",
-    image: "/assets/edge-4.webp"
+    title: "Support That Goes Beyond Admission",
+    description: "Our relationship doesn't end at enrollment. From counselling to onboarding and continuous academic coordination, we stay with you at every step.",
+    image: "/assets/edge-support.jpg"
   },
   {
     num: "05",
-    title: "Support That Goes Beyond Admission",
-    description: "Our relationship doesn't end at enrollment. From counselling to onboarding and continuous academic coordination, we stay with you at every step.",
-    image: "/assets/edge-5.webp"
-  },
-  {
-    num: "06",
     title: "Guidance Tailored to You",
     description: "We take time to understand your background and ambitions, helping you choose a program that truly aligns with your long-term career goals.",
-    image: "/assets/edge-6.webp"
-  },
-  {
-    num: "07",
-    title: "Simple, Stress-Free Admissions",
-    description: "We handle the complexities so you don't have to—making the entire admission process smooth, fast, and hassle-free.",
-    image: "/assets/edge-7.webp"
-  },
-  {
-    num: "08",
-    title: "Learn Without Boundaries",
-    description: "With our digital-first approach, you can access quality education anytime, anywhere, and progress at a pace that suits you.",
-    image: "/assets/edge-8.webp"
+    image: "/assets/edge-guidance.jpg"
   }
 ];
 
 export const LIFE_AT_MEGARYSE = [
-  { id: 1, src: "/assets/life-01.png", caption: "One team, one mission" },
-  { id: 2, src: "/assets/life-02.png", caption: "Collaboration at every desk" },
-  { id: 3, src: "/assets/life-03.png", caption: "Ideas that grow together" },
-  { id: 4, src: "/assets/life-04.png", caption: "Focused minds, shared goals" },
-  { id: 5, src: "/assets/life-05.png", caption: "Mentorship in every conversation" },
-  { id: 6, src: "/assets/life-06.png", caption: "Celebrating wins as a team" },
-  { id: 7, src: "/assets/life-07.png", caption: "Support that never stops" },
-  { id: 8, src: "/assets/life-08.png", caption: "Building futures side by side" },
-  { id: 9, src: "/assets/life-09.png", caption: "Culture of ambition & care" },
-  { id: 10, src: "/assets/life-10.png", caption: "Celebrating every moment together" }
+  { id: 1, src: "/assets/life-01.png", caption: "One team, one mission", orientation: "landscape" },
+  { id: 2, src: "/assets/life-05.png", caption: "Mentorship in every conversation", orientation: "landscape" },
+  { id: 3, src: "/assets/life-09.png", caption: "Culture of ambition & care", orientation: "landscape" },
+  { id: 4, src: "/assets/life-retreat.jpg", caption: "Moments beyond the desk", orientation: "landscape" },
+  { id: 5, src: "/assets/life-festive-2.jpg", caption: "Lighting the lamp of knowledge", orientation: "portrait" },
+  { id: 6, src: "/assets/life-festive-4.jpg", caption: "Togetherness that powers our purpose", orientation: "portrait" }
 ];
 
 export const CAREER_BENEFITS = [
@@ -282,7 +260,7 @@ export const COURSE_CATEGORIES = [
   { id: "all", label: "All Programs" },
   { id: "undergraduate", label: "Undergraduate Programs" },
   { id: "postgraduate", label: "Postgraduate Programs" },
-  { id: "professional", label: "Professional & Certification Courses" }
+  { id: "professional", label: "Certifications" }
 ];
 
 export const CATEGORY_MAP = {
@@ -485,6 +463,111 @@ export const COURSES = [
     careerPaths: ["Media Strategist", "Policy Analyst", "Communications Lead"]
   },
   {
+    id: 30,
+    shortName: "PM · IITD",
+    school: "IIT Delhi",
+    fullName: "Project Management (PM)",
+    category: "Professional & Certificate Courses",
+    duration: "2x / year",
+    mode: "Executive Certificate",
+    programFee: "₹1,05,000 + GST",
+    frequency: "2x / year",
+    brochureLabel: "IITD PM Brochure",
+    description: "Executive certification programme from IIT Delhi equipping professionals with structured project planning, risk control, agile execution, and delivery leadership skills.",
+    specializations: ["Project Planning", "Risk & Quality Control", "Agile Delivery", "Resource Scheduling"],
+    careerPaths: ["Project Manager", "Program Lead", "PMO Specialist", "Delivery Manager"]
+  },
+  {
+    id: 31,
+    shortName: "TAILP · IITD",
+    school: "IIT Delhi",
+    fullName: "Technology and AI Leadership Programme (TAILP)",
+    category: "Professional & Certificate Courses",
+    duration: "2x / year",
+    mode: "Executive Certificate",
+    programFee: "₹1,74,000 + GST",
+    frequency: "2x / year",
+    brochureLabel: "IITD TAILP Brochure",
+    description: "IIT Delhi executive leadership track built for technology leaders driving AI transformation, enterprise architecture decisions, and cross-functional digital strategy.",
+    specializations: ["AI Strategy", "Technology Leadership", "Digital Transformation", "Enterprise Systems"],
+    careerPaths: ["CTO / VP Engineering", "AI Program Director", "Digital Transformation Lead", "Tech Strategist"]
+  },
+  {
+    id: 32,
+    shortName: "AGAI · IITD",
+    school: "IIT Delhi",
+    fullName: "Applied Generative AI (AGAI)",
+    category: "Professional & Certificate Courses",
+    duration: "2x / year",
+    mode: "Executive Certificate",
+    programFee: "₹1,45,000 + GST",
+    frequency: "2x / year",
+    brochureLabel: "IITD AGAI Brochure",
+    description: "Hands-on IIT Delhi certification covering large language models, prompt engineering, RAG workflows, and applied Generative AI deployment for enterprise use cases.",
+    specializations: ["Generative AI", "LLMs & Prompt Engineering", "RAG Architectures", "Applied AI Systems"],
+    careerPaths: ["Generative AI Engineer", "AI Product Manager", "ML Solutions Architect", "Automation Lead"]
+  },
+  {
+    id: 33,
+    shortName: "AIDS · IITD",
+    school: "IIT Delhi",
+    fullName: "Artificial Intelligence & Data Science (AIDS)",
+    category: "Professional & Certificate Courses",
+    duration: "2x / year",
+    mode: "Executive Certificate",
+    programFee: "₹1,60,000 + GST",
+    frequency: "2x / year",
+    brochureLabel: "IITD AIDS Brochure",
+    description: "Comprehensive IIT Delhi executive programme spanning statistical data science, supervised & deep learning models, predictive analytics, and production AI pipelines.",
+    specializations: ["Machine Learning", "Deep Learning", "Data Science", "Predictive Analytics"],
+    careerPaths: ["Data Scientist", "AI Engineer", "Analytics Manager", "MLOps Specialist"]
+  },
+  {
+    id: 34,
+    shortName: "HCMA · IIMK",
+    school: "IIM Kozhikode",
+    fullName: "Healthcare Management and AI Applications (HCMA)",
+    category: "Professional & Certificate Courses",
+    duration: "2x / year",
+    mode: "Executive Certificate",
+    programFee: "₹2,25,000 + GST",
+    frequency: "2x / year",
+    brochureLabel: "IIMK HCMA Brochure",
+    description: "Specialized IIM Kozhikode executive programme bridging modern hospital & healthcare management with AI diagnostics, clinical analytics, and health-tech innovation.",
+    specializations: ["Healthcare Operations", "AI in Healthcare", "Clinical Analytics", "HealthTech Strategy"],
+    careerPaths: ["Healthcare Operations Director", "HealthTech Product Lead", "Hospital Strategist", "Clinical Analytics Head"]
+  },
+  {
+    id: 35,
+    shortName: "SMP · IIMK",
+    school: "IIM Kozhikode",
+    fullName: "Senior Management Programme (SMP)",
+    category: "Professional & Certificate Courses",
+    duration: "2x / year",
+    mode: "Executive Certificate",
+    programFee: "₹6,23,000 + GST",
+    frequency: "2x / year",
+    brochureLabel: "IIMK SMP Brochure",
+    description: "Flagship IIM Kozhikode leadership programme tailored for senior executives transitioning into CXO roles across corporate strategy, finance, governance, and global growth.",
+    specializations: ["Corporate Strategy", "Financial Leadership", "Executive Decision-Making", "Global Markets"],
+    careerPaths: ["CXO / Business Head", "Senior Vice President", "General Manager", "Managing Director"]
+  },
+  {
+    id: 36,
+    shortName: "ASMP · IIMK",
+    school: "IIM Kozhikode",
+    fullName: "Advanced Senior Management Programme (ASMP)",
+    category: "Professional & Certificate Courses",
+    duration: "2x / year",
+    mode: "Executive Certificate",
+    programFee: "₹3,04,000 + GST",
+    frequency: "2x / year",
+    brochureLabel: "IIMK ASMP Brochure",
+    description: "Advanced IIM Kozhikode executive programme strengthening board-level leadership, strategic scaling, organizational agility, and enterprise value creation.",
+    specializations: ["Boardroom Strategy", "Enterprise Scaling", "Leadership & Governance", "Business Innovation"],
+    careerPaths: ["Executive Director", "VP Strategy", "Business Unit Head", "Enterprise Leader"]
+  },
+  {
     id: 19,
     shortName: "DIPLOMA",
     fullName: "Online Diploma Programmes",
@@ -556,36 +639,6 @@ export const UNIVERSITIES = [
     summary: "Prestigious AICTE-approved & UGC-entitled online postgraduate degrees in MBA, MCA, and M.Sc Data Science with VIT alumni recognition."
   },
   {
-    id: 2,
-    name: "NMIMS",
-    fullName: "Narsee Monjee Institute of Management Studies (NMIMS)",
-    slug: "nmims-university",
-    location: "India",
-    courseIds: [1, 2, 5, 19, 20],
-    logo: "/assets/uni-nmims.webp",
-    summary: "NMIMS Centre for Distance and Online Education (CDOE) offering B.Com, BBA, MBA, 1-year Diplomas, and 6-month Business Management certificates."
-  },
-  {
-    id: 3,
-    name: "Manipal University Jaipur (MUJ)",
-    fullName: "Manipal University Jaipur (MUJ)",
-    slug: "manipal-university-jaipur",
-    location: "India",
-    courseIds: [1, 2, 3, 22, 5, 6, 23, 24, 25],
-    logo: "/assets/uni-manipal.webp",
-    summary: "Nine accredited online UG & PG pathways across commerce, management, IT, mathematics, economics, and journalism with Coursera access."
-  },
-  {
-    id: 4,
-    name: "Sikkim Manipal University (SMU)",
-    fullName: "Sikkim Manipal University (SMU)",
-    slug: "sikkim-manipal-university",
-    location: "India",
-    courseIds: [4, 1, 22, 5, 6, 26, 27, 28],
-    logo: "/assets/uni-smu.webp",
-    summary: "Flexible UGC-entitled UG & PG online programs spanning BA, B.Com, M.Com, MBA, MCA, MA English, Political Science, and Sociology."
-  },
-  {
     id: 5,
     name: "Amity University",
     fullName: "Amity University Online",
@@ -606,6 +659,46 @@ export const UNIVERSITIES = [
     summary: "Global accreditations (WASC, QAA, WES) across nine UG & PG online degrees with HCLTech, KPMG, and TCS iON industry partnerships."
   },
   {
+    id: 3,
+    name: "Manipal University Jaipur (MUJ)",
+    fullName: "Manipal University Jaipur (MUJ)",
+    slug: "manipal-university-jaipur",
+    location: "India",
+    courseIds: [1, 2, 3, 22, 5, 6, 23, 24, 25],
+    logo: "/assets/uni-manipal.webp",
+    summary: "Nine accredited online UG & PG pathways across commerce, management, IT, mathematics, economics, and journalism with Coursera access."
+  },
+  {
+    id: 2,
+    name: "NMIMS",
+    fullName: "Narsee Monjee Institute of Management Studies (NMIMS)",
+    slug: "nmims-university",
+    location: "India",
+    courseIds: [1, 2, 5, 19, 20],
+    logo: "/assets/uni-nmims.webp",
+    summary: "NMIMS Centre for Distance and Online Education (CDOE) offering B.Com, BBA, MBA, 1-year Diplomas, and 6-month Business Management certificates."
+  },
+  {
+    id: 4,
+    name: "Sikkim Manipal University (SMU)",
+    fullName: "Sikkim Manipal University (SMU)",
+    slug: "sikkim-manipal-university",
+    location: "India",
+    courseIds: [4, 1, 22, 5, 6, 26, 27, 28],
+    logo: "/assets/uni-smu.webp",
+    summary: "Flexible UGC-entitled UG & PG online programs spanning BA, B.Com, M.Com, MBA, MCA, MA English, Political Science, and Sociology."
+  },
+  {
+    id: 7,
+    name: "Bennett University",
+    fullName: "Bennett University",
+    slug: "bennet-university",
+    location: "India",
+    courseIds: [2, 5],
+    logo: "/assets/uni-bennet.webp",
+    summary: "Powered by the Times Group legacy, offering NAAC A+ accredited 100% online BBA and MBA programmes with live interactive sessions."
+  },
+  {
     id: 6,
     name: "Dr. D. Y. Patil Vidyapeeth, Pune",
     fullName: "Dr. D. Y. Patil Vidyapeeth, Pune",
@@ -614,16 +707,6 @@ export const UNIVERSITIES = [
     courseIds: [2, 5, 14, 6, 15, 16],
     logo: "/assets/uni-dypatil.webp",
     summary: "UGC-approved & NAAC A++ accredited online BBA, MBA, MBA WX (dual international certification), MCA, and 6-month certificate courses."
-  },
-  {
-    id: 7,
-    name: "Bennet University",
-    fullName: "Bennet University",
-    slug: "bennet-university",
-    location: "India",
-    courseIds: [2, 5],
-    logo: "/assets/uni-bennet.webp",
-    summary: "Powered by the Times Group legacy, offering NAAC A+ accredited 100% online BBA and MBA programmes with live interactive sessions."
   }
 ];
 

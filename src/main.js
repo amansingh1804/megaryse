@@ -24,9 +24,9 @@ import {
   renderCoursesCardsMarkup,
   renderCategoryPillsMarkup,
   renderCoursesResultsSummary,
-  renderUniversityFilterPills
+  renderCoursesMoreMarkup
 } from "./pages/coursesController.js";
-import { createStickerFooterMarkup, initStickerFooter } from "./components/stickerFooter.js";
+import { createTicketFooterMarkup, initTicketFooter } from "./components/ticketFooter.js";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -105,7 +105,7 @@ const PATHFINDER_QUESTIONS = [
 const PATHFINDER_RESULTS = {
   mba: {
     title: "Management & Leadership Track",
-    body: "Explore Online MBA, BBA, or MBA WX (for working professionals) across NMIMS, VIT, Manipal University Jaipur, Amity, SMU, Dr. D. Y. Patil Pune, and Bennet University.",
+    body: "Explore Online MBA, BBA, or MBA WX (for working professionals) across VIT, Amity, Manipal University Jaipur, NMIMS, SMU, Bennett University, and Dr. D. Y. Patil Pune.",
     ctaHref: "/courses",
     ctaLabel: "Explore MBA & BBA Programs ↗"
   },
@@ -130,7 +130,7 @@ const PATHFINDER_RESULTS = {
 };
 
 const app = document.querySelector("#app");
-const stickerFooterApi = createStickerFooterMarkup();
+const ticketFooterApi = createTicketFooterMarkup();
 
 app.innerHTML = `
   <div class="page-shell">
@@ -194,7 +194,7 @@ app.innerHTML = `
 
     <main id="top"></main>
 
-    ${stickerFooterApi.html}
+    ${ticketFooterApi.html}
 
     <div class="floating-actions">
       <button type="button" class="scroll-top-btn" id="scroll-top-btn" aria-label="Scroll to top">↑</button>
@@ -249,6 +249,7 @@ let currentCourseFilter = "all";
 let currentUniCategory = "all";
 let currentCourseUniSlug = "";
 let currentCourseQuery = "";
+let showAllCourses = false;
 
 function closeModal() {
   if (!modalRoot) return;
@@ -702,9 +703,9 @@ function updateSeo(pathname) {
 function initCoursesInteractions() {
   const searchInput = mainEl.querySelector("#courses-search-input");
   const categoryBox = mainEl.querySelector("#courses-category-pills");
-  const uniBox = mainEl.querySelector("#courses-uni-pills");
   const summaryBar = mainEl.querySelector("#courses-results-bar");
   const gridContainer = mainEl.querySelector("#courses-grid-container");
+  const moreContainer = mainEl.querySelector("#courses-more-container");
   const heroTitle = mainEl.querySelector("#courses-hero-title");
   const heroSubtitle = mainEl.querySelector("#courses-hero-subtitle");
 
@@ -742,17 +743,16 @@ function initCoursesInteractions() {
     categoryBox?.querySelectorAll("[data-course-category]").forEach((btn) => {
       btn.addEventListener("click", () => {
         currentCourseFilter = btn.dataset.courseCategory || "all";
+        showAllCourses = false;
         updateCoursesView(true);
       });
     });
   }
 
-  function bindUniEvents() {
-    uniBox?.querySelectorAll("[data-uni-pill]").forEach((btn) => {
+  function bindMoreEvents() {
+    moreContainer?.querySelectorAll("[data-toggle-more-courses]").forEach((btn) => {
       btn.addEventListener("click", () => {
-        currentCourseUniSlug = btn.dataset.uniPill || "";
-        const nextUrl = currentCourseUniSlug ? `/courses?university=${currentCourseUniSlug}` : "/courses";
-        window.history.replaceState({}, "", nextUrl);
+        showAllCourses = !showAllCourses;
         updateCoursesView(true);
       });
     });
@@ -762,6 +762,7 @@ function initCoursesInteractions() {
     currentCourseFilter = "all";
     currentCourseUniSlug = "";
     currentCourseQuery = "";
+    showAllCourses = false;
     if (searchInput) searchInput.value = "";
     window.history.replaceState({}, "", "/courses");
     updateCoursesView(true);
@@ -777,7 +778,7 @@ function initCoursesInteractions() {
     if (heroSubtitle) {
       heroSubtitle.textContent = activeUni
         ? `${activeUni.location} · ${activeUni.courseIds.length} accredited programs offered by ${activeUni.fullName}.`
-        : "Search, filter by degree level or university, and compare fees and specializations inline.";
+        : "Search, filter by degree level, and compare fees and specializations inline.";
     }
 
     if (categoryBox) {
@@ -796,16 +797,12 @@ function initCoursesInteractions() {
       bindCategoryEvents();
     }
 
-    if (uniBox) {
-      uniBox.innerHTML = renderUniversityFilterPills(currentCourseUniSlug);
-      bindUniEvents();
-    }
-
     if (summaryBar) {
       summaryBar.innerHTML = renderCoursesResultsSummary({
         category: currentCourseFilter,
         universitySlug: currentCourseUniSlug,
-        query: currentCourseQuery
+        query: currentCourseQuery,
+        showAll: showAllCourses
       });
       summaryBar.querySelectorAll("[data-reset-courses]").forEach((btn) => {
         btn.addEventListener("click", resetAllFilters);
@@ -815,9 +812,20 @@ function initCoursesInteractions() {
     gridContainer.innerHTML = renderCoursesCardsMarkup({
       category: currentCourseFilter,
       universitySlug: currentCourseUniSlug,
-      query: currentCourseQuery
+      query: currentCourseQuery,
+      showAll: showAllCourses
     });
     bindGridEvents();
+
+    if (moreContainer) {
+      moreContainer.innerHTML = renderCoursesMoreMarkup({
+        category: currentCourseFilter,
+        universitySlug: currentCourseUniSlug,
+        query: currentCourseQuery,
+        showAll: showAllCourses
+      });
+      bindMoreEvents();
+    }
 
     if (animate && !reducedMotion) {
       gsap.fromTo(
@@ -831,13 +839,14 @@ function initCoursesInteractions() {
   let searchTimer = null;
   searchInput?.addEventListener("input", () => {
     currentCourseQuery = searchInput.value;
+    showAllCourses = false;
     window.clearTimeout(searchTimer);
     searchTimer = window.setTimeout(() => updateCoursesView(false), 90);
   });
 
   bindCategoryEvents();
-  bindUniEvents();
   bindGridEvents();
+  bindMoreEvents();
   summaryBar?.querySelectorAll("[data-reset-courses]").forEach((btn) => {
     btn.addEventListener("click", resetAllFilters);
   });
@@ -952,7 +961,8 @@ function renderCurrentRoute(scrollToTop = true) {
     html = renderCoursesPage({
       selectedCategory: currentCourseFilter,
       universitySlug: currentCourseUniSlug,
-      searchQuery: currentCourseQuery
+      searchQuery: currentCourseQuery,
+      showAll: showAllCourses
     });
   } else if (pathname === "/careers") {
     html = renderCareersPage();
@@ -976,11 +986,15 @@ export function navigateTo(targetUrl) {
   if (targetUrl !== current) {
     window.history.pushState({}, "", targetUrl);
   }
-  if (targetUrl.startsWith("/courses") && !targetUrl.includes("university=")) {
-    currentCourseUniSlug = "";
+  if (targetUrl.startsWith("/courses")) {
+    showAllCourses = false;
+    if (!targetUrl.includes("university=")) {
+      currentCourseUniSlug = "";
+    }
   }
   setMobileMenuOpen(false);
   renderCurrentRoute(true);
+  window.dispatchEvent(new Event("megaryse:routechange"));
 }
 
 window.addEventListener("popstate", () => renderCurrentRoute(true));
@@ -989,8 +1003,8 @@ window.addEventListener("popstate", () => renderCurrentRoute(true));
 bindRouteLinks(document.querySelector(".topbar"));
 bindRouteLinks(document.querySelector(".site-header"));
 bindRouteLinks(mobileDrawer);
-bindRouteLinks(document.querySelector("#mega-sticker-footer"));
-initStickerFooter(stickerFooterApi);
+bindRouteLinks(document.querySelector("#mega-ticket-footer"));
+initTicketFooter();
 
 document.querySelectorAll("[data-open-enquire]").forEach((btn) => {
   btn.addEventListener("click", () => {
@@ -1009,8 +1023,8 @@ mobileDrawer?.addEventListener("click", (event) => {
 });
 
 const floatingActions = document.querySelector(".floating-actions");
-const stickerFooterEl = document.querySelector("#mega-sticker-footer");
-if (floatingActions && stickerFooterEl && typeof IntersectionObserver !== "undefined") {
+const ticketFooterEl = document.querySelector("#mega-ticket-footer");
+if (floatingActions && ticketFooterEl && typeof IntersectionObserver !== "undefined") {
   const footerObserver = new IntersectionObserver(
     (entries) => {
       const visible = entries.some((entry) => entry.isIntersecting);
@@ -1018,7 +1032,7 @@ if (floatingActions && stickerFooterEl && typeof IntersectionObserver !== "undef
     },
     { threshold: 0.2 }
   );
-  footerObserver.observe(stickerFooterEl);
+  footerObserver.observe(ticketFooterEl);
 }
 
 const scrollTopBtn = document.querySelector("#scroll-top-btn");

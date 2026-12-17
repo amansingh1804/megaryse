@@ -22,7 +22,7 @@ function getFilteredCourses({ category, universitySlug, query }) {
   const activeUni = universitySlug ? getUniversityBySlug(universitySlug) : null;
   const baseCourses = activeUni
     ? getCoursesForUniversity(activeUni)
-    : COURSES.filter((c) => getUniversitiesForCourse(c.id).length > 0);
+    : COURSES.filter((c) => getUniversitiesForCourse(c.id).length > 0 || Boolean(c.school));
 
   const byCategory = category === "all"
     ? baseCourses
@@ -37,14 +37,16 @@ function getFilteredCourses({ category, universitySlug, query }) {
     const specs = (detail?.specializations || c.specializations || []).join(" ");
     const careers = (c.careerPaths || []).join(" ");
     const unis = getUniversitiesForCourse(c.id).map((u) => u.name).join(" ");
-    const haystack = `${c.shortName} ${c.fullName} ${c.category} ${c.description} ${specs} ${careers} ${unis}`.toLowerCase();
+    const haystack = `${c.shortName} ${c.school || ""} ${c.fullName} ${c.category} ${c.description} ${specs} ${careers} ${unis}`.toLowerCase();
     return haystack.includes(q);
   });
 
   return { activeUni, baseCourses, list };
 }
 
-export function renderCoursesCardsMarkup({ category = "all", universitySlug = "", query = "" }) {
+export const DEFAULT_COURSES_LIMIT = 3;
+
+export function renderCoursesCardsMarkup({ category = "all", universitySlug = "", query = "", showAll = false }) {
   const { activeUni, list } = getFilteredCourses({ category, universitySlug, query });
 
   if (!list.length) {
@@ -58,7 +60,9 @@ export function renderCoursesCardsMarkup({ category = "all", universitySlug = ""
     `;
   }
 
-  return list.map((course, idx) => {
+  const visibleList = showAll ? list : list.slice(0, DEFAULT_COURSES_LIMIT);
+
+  return visibleList.map((course, idx) => {
     const slug = toCourseSlug(course.shortName);
     const detail = activeUni ? getUniversityCourseDetail(activeUni.slug, slug) : null;
     const offeringUnis = getUniversitiesForCourse(course.id);
@@ -67,19 +71,21 @@ export function renderCoursesCardsMarkup({ category = "all", universitySlug = ""
     const mode = detail?.mode || course.mode;
     const overview = detail?.overview || course.description;
     const shortOverview = overview.length > 175 ? `${overview.slice(0, 172).trim()}...` : overview;
+    const isExecCert = Boolean(course.school) && offeringUnis.length === 0;
 
     return `
       <article class="course-card-modern" data-course-card style="--card-i:${idx}">
         <div class="course-card-top">
           <div class="course-badge-pill">${escapeHtml(course.shortName)}</div>
           <div class="course-meta-pills">
-            <span>${escapeHtml(duration)}</span>
-            <span>${escapeHtml(mode)}</span>
+            ${course.school ? `<span>${escapeHtml(course.school)}</span>` : ""}
+            <span>${escapeHtml(course.programFee ? course.programFee : duration)}</span>
+            ${!course.school ? `<span>${escapeHtml(mode)}</span>` : ""}
           </div>
         </div>
 
         <div class="course-card-body">
-          <span class="course-category-label">${escapeHtml(course.category)}</span>
+          <span class="course-category-label">${escapeHtml(course.school ? `${course.school} · ${course.mode}` : course.category)}</span>
           <h3>${escapeHtml(course.fullName)}</h3>
           <p class="course-card-desc">${escapeHtml(shortOverview)}</p>
 
@@ -93,18 +99,29 @@ export function renderCoursesCardsMarkup({ category = "all", universitySlug = ""
 
         <div class="course-card-actions">
           <button type="button" class="quick-compare-btn" data-toggle-drawer="${course.id}" aria-expanded="false">
-            <span>${activeUni ? "Quick fees & eligibility" : `Compare ${offeringUnis.length} ${offeringUnis.length === 1 ? "university" : "universities"}`}</span>
+            <span>${isExecCert ? "Fee &amp; intake details" : activeUni ? "Quick fees &amp; eligibility" : `Compare ${offeringUnis.length} ${offeringUnis.length === 1 ? "university" : "universities"}`}</span>
             <em aria-hidden="true">▾</em>
           </button>
 
-          ${activeUni
-            ? `<a class="course-primary-link" href="/universities/${activeUni.slug}/courses/${slug}" data-route>Full details ↗</a>`
-            : `<button type="button" class="course-primary-link" data-course-modal="${course.id}">Select university ↗</button>`}
+          ${isExecCert
+            ? `<button type="button" class="course-primary-link" data-open-enquire data-enquire-course="${escapeHtml(`${course.school} — ${course.fullName}`)}">${escapeHtml(course.brochureLabel || "Get Brochure")} ↗</button>`
+            : activeUni
+              ? `<a class="course-primary-link" href="/universities/${activeUni.slug}/courses/${slug}" data-route>Full details ↗</a>`
+              : `<button type="button" class="course-primary-link" data-course-modal="${course.id}">Select university ↗</button>`}
         </div>
 
         <div class="course-quick-drawer" id="course-drawer-${course.id}" hidden>
           <div class="course-quick-drawer-inner">
-            ${activeUni && detail ? `
+            ${isExecCert ? `
+              <div class="quick-uni-snapshot">
+                <div><span>School</span><strong>${escapeHtml(course.school)}</strong></div>
+                <div><span>Program Fee</span><strong>${escapeHtml(course.programFee || "Contact counselor")}</strong></div>
+                <div><span>Frequency</span><strong>${escapeHtml(course.frequency || "2x / year")}</strong></div>
+              </div>
+              <div class="quick-drawer-footer">
+                <button type="button" class="button primary" data-open-enquire data-enquire-course="${escapeHtml(`${course.school} — ${course.fullName} (${course.brochureLabel || "Brochure Request"})`)}">Request ${escapeHtml(course.brochureLabel || "Brochure")} ↗</button>
+              </div>
+            ` : activeUni && detail ? `
               <div class="quick-uni-snapshot">
                 <div><span>Total Fee</span><strong>${escapeHtml(detail.fees?.totalFee || "Contact counselor")}</strong></div>
                 <div><span>Application Fee</span><strong>${escapeHtml(detail.fees?.applicationFee || "—")}</strong></div>
@@ -143,7 +160,7 @@ export function renderCategoryPillsMarkup({ category = "all", universitySlug = "
   const activeUni = universitySlug ? getUniversityBySlug(universitySlug) : null;
   const baseCourses = activeUni
     ? getCoursesForUniversity(activeUni)
-    : COURSES.filter((c) => getUniversitiesForCourse(c.id).length > 0);
+    : COURSES.filter((c) => getUniversitiesForCourse(c.id).length > 0 || Boolean(c.school));
 
   return COURSE_CATEGORIES.map((cat) => {
     const count = cat.id === "all"
@@ -158,17 +175,32 @@ export function renderCategoryPillsMarkup({ category = "all", universitySlug = "
   }).join("");
 }
 
-export function renderCoursesResultsSummary({ category = "all", universitySlug = "", query = "" }) {
-  const { activeUni, baseCourses, list } = getFilteredCourses({ category, universitySlug, query });
+export function renderCoursesResultsSummary({ category = "all", universitySlug = "", query = "", showAll = false }) {
+  const { activeUni, list } = getFilteredCourses({ category, universitySlug, query });
+  const visibleCount = showAll ? list.length : Math.min(list.length, DEFAULT_COURSES_LIMIT);
   const hasActiveFilter = category !== "all" || Boolean(universitySlug) || Boolean(query.trim());
 
   return `
     <div class="results-summary-left">
-      <strong>Showing ${list.length} of ${baseCourses.length} programs</strong>
+      <strong>Showing ${visibleCount} of ${list.length} programs</strong>
       ${activeUni ? `<span class="active-filter-tag">University: ${escapeHtml(activeUni.name)}</span>` : ""}
       ${query.trim() ? `<span class="active-filter-tag">Search: “${escapeHtml(query.trim())}”</span>` : ""}
     </div>
     ${hasActiveFilter ? `<button type="button" class="clear-filters-btn" data-reset-courses>Clear filters ×</button>` : ""}
+  `;
+}
+
+export function renderCoursesMoreMarkup({ category = "all", universitySlug = "", query = "", showAll = false }) {
+  const { list } = getFilteredCourses({ category, universitySlug, query });
+  if (list.length <= DEFAULT_COURSES_LIMIT) return "";
+
+  const remaining = list.length - DEFAULT_COURSES_LIMIT;
+  return `
+    <div class="courses-more-wrap">
+      <button type="button" class="button courses-view-more-btn" data-toggle-more-courses aria-expanded="${showAll ? "true" : "false"}">
+        ${showAll ? "Show fewer programs ▴" : `View more (${remaining} more) ▾`}
+      </button>
+    </div>
   `;
 }
 

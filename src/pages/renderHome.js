@@ -5,7 +5,8 @@ import {
   COURSES,
   UNIVERSITIES,
   TESTIMONIALS,
-  CATEGORY_MAP
+  CATEGORY_MAP,
+  getYearsExperience
 } from "../data/megaryseData.js";
 
 const FEATURED_HOME_COURSES = COURSES.slice(0, 6);
@@ -22,7 +23,7 @@ export function renderHomePage() {
       <div class="container hero-grid">
         <div class="hero-copy">
           <span class="eyebrow hero-eyebrow">${SITE_INFO.heroBadge} · ${SITE_INFO.location}</span>
-          <h1 class="display hero-title">Transform your future with <span class="accent">world-class</span> education.</h1>
+          <h1 class="display hero-title">Advance your career with <span class="accent">accredited</span> online degrees.</h1>
           <p class="hero-subtitle">${SITE_INFO.heroSubtitle}</p>
           <div class="hero-actions">
             <a class="button primary" href="/courses" data-route>Explore Programs <span class="arrow">↗</span></a>
@@ -38,18 +39,18 @@ export function renderHomePage() {
             <p><strong>10,000+ professionals upskilled</strong><br />across 7 premier online universities.</p>
           </div>
         </div>
-        <div class="hero-art" aria-label="MegaRyse student achievement showcase">
+        <div class="hero-art" aria-label="MegaRyse accredited online education showcase">
           <div class="starburst" aria-hidden="true">✳</div>
           <div class="orbit orbital">
             <div class="orbit-core orbit-photo-core">
-              <img src="${SITE_INFO.assets.hero}" alt="Student celebrating academic success with MegaRyse" />
+              <img src="${SITE_INFO.assets.hero}" alt="3D graduation cap, academic books, diploma scroll, and global education globe" />
             </div>
             <div class="orbit-note note-one">UGC<br />ENTITLED</div>
             <div class="orbit-note note-two">NO-COST<br />EMI</div>
             <div class="orbit-note note-three">↗</div>
           </div>
           <div class="hero-stat">
-            <strong><span class="counter" data-target="${HOME_STATS[0].target}">0</span>+</strong>
+            <strong><span class="counter" data-target="${getYearsExperience()}">0</span>+</strong>
             <span>Years Experience</span>
           </div>
         </div>
@@ -230,7 +231,7 @@ export function renderHomePage() {
         <div class="section-heading reveal">
           <div>
             <span class="eyebrow">05 / Success Stories</span>
-            <h2 class="display">Real experiences from our <span style="color:var(--coral)">graduates.</span></h2>
+            <h2 class="display">Real experiences from our <span style="color:var(--purple)">graduates.</span></h2>
           </div>
           <p>Click any story to read how working professionals achieved promotions, career transitions, and scholarships.</p>
         </div>

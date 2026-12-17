@@ -147,16 +147,16 @@ function renderStickerSvg(kind, text, uid) {
       `<path d="M74 44V58L80 53L86 58V44Z" />`
     ].join("");
     art = [
-      `<rect x="14" y="72" width="90" height="24" rx="6" fill="#ff6a2b" />`,
-      `<rect x="26" y="77" width="73" height="14" rx="3" fill="#fffdf8" />`,
-      `<path d="M32 82H88M32 86H80" stroke="#1e1b18" stroke-width="2" stroke-linecap="round" opacity=".25" />`,
-      `<rect x="20" y="46" width="84" height="24" rx="6" fill="#9be8e0" />`,
-      `<rect x="25" y="51" width="68" height="14" rx="3" fill="#fffdf8" />`,
-      `<path d="M31 56H82M31 60H74" stroke="#1e1b18" stroke-width="2" stroke-linecap="round" opacity=".25" />`,
-      `<rect x="12" y="20" width="88" height="24" rx="6" fill="#6c4ff6" />`,
-      `<rect x="24" y="25" width="71" height="14" rx="3" fill="#fffdf8" />`,
-      `<path d="M30 30H84M30 34H76" stroke="#1e1b18" stroke-width="2" stroke-linecap="round" opacity=".25" />`,
-      `<path d="M74 44V58L80 53L86 58V44Z" fill="#ffd23f" />`
+      `<rect x="14" y="72" width="90" height="24" rx="6" fill="#38bdf8" />`,
+      `<rect x="26" y="77" width="73" height="14" rx="3" fill="#ffffff" />`,
+      `<path d="M32 82H88M32 86H80" stroke="#0f172a" stroke-width="2" stroke-linecap="round" opacity=".25" />`,
+      `<rect x="20" y="46" width="84" height="24" rx="6" fill="#818cf8" />`,
+      `<rect x="25" y="51" width="68" height="14" rx="3" fill="#ffffff" />`,
+      `<path d="M31 56H82M31 60H74" stroke="#0f172a" stroke-width="2" stroke-linecap="round" opacity=".25" />`,
+      `<rect x="12" y="20" width="88" height="24" rx="6" fill="#1d4ed8" />`,
+      `<rect x="24" y="25" width="71" height="14" rx="3" fill="#ffffff" />`,
+      `<path d="M30 30H84M30 34H76" stroke="#0f172a" stroke-width="2" stroke-linecap="round" opacity=".25" />`,
+      `<path d="M74 44V58L80 53L86 58V44Z" fill="#facc15" />`
     ].join("");
   } else if (kind === "pencil") {
     const rot = `transform="rotate(-38 60 60)"`;
@@ -166,13 +166,13 @@ function renderStickerSvg(kind, text, uid) {
     ].join("");
     art = [
       `<g ${rot}>`,
-      `<rect x="12" y="47" width="16" height="26" rx="7" fill="#ffb6e1" />`,
-      `<rect x="24" y="47" width="11" height="26" fill="#d7dfec" />`,
-      `<path d="M29 49V71" stroke="#98a5ba" stroke-width="2" />`,
-      `<rect x="35" y="47" width="50" height="26" fill="#ffd23f" />`,
-      `<rect x="35" y="54" width="50" height="12" fill="#ffba24" />`,
-      `<path d="M85 47L110 60L85 73Z" fill="#f3c995" />`,
-      `<path d="M99 54.3L110 60L99 65.7Z" fill="#1e1b18" />`,
+      `<rect x="12" y="47" width="16" height="26" rx="7" fill="#a5b4fc" />`,
+      `<rect x="24" y="47" width="11" height="26" fill="#e2e8f0" />`,
+      `<path d="M29 49V71" stroke="#94a3b8" stroke-width="2" />`,
+      `<rect x="35" y="47" width="50" height="26" fill="#fde047" />`,
+      `<rect x="35" y="54" width="50" height="12" fill="#eab308" />`,
+      `<path d="M85 47L110 60L85 73Z" fill="#fef08a" />`,
+      `<path d="M99 54.3L110 60L99 65.7Z" fill="#0f172a" />`,
       `</g>`
     ].join("");
   } else if (kind === "gradcap") {
@@ -183,12 +183,12 @@ function renderStickerSvg(kind, text, uid) {
       `<circle cx="97" cy="84" r="6" />`
     ].join("");
     art = [
-      `<path d="M30 55V78C30 88 90 88 90 78V55Z" fill="#32303c" />`,
-      `<polygon points="60,18 110,44 60,70 10,44" fill="#1d1c22" />`,
-      `<polygon points="60,23 98,44 60,64 22,44" fill="#2b2934" />`,
-      `<path d="M60 44L97 50V79" fill="none" stroke="#ffd23f" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />`,
-      `<circle cx="60" cy="44" r="5" fill="#ffd23f" />`,
-      `<path d="M92 78H102L104 90H90Z" fill="#ff6a2b" />`
+      `<path d="M30 55V78C30 88 90 88 90 78V55Z" fill="#1e293b" />`,
+      `<polygon points="60,18 110,44 60,70 10,44" fill="#0f172a" />`,
+      `<polygon points="60,23 98,44 60,64 22,44" fill="#334155" />`,
+      `<path d="M60 44L97 50V79" fill="none" stroke="#facc15" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />`,
+      `<circle cx="60" cy="44" r="5" fill="#facc15" />`,
+      `<path d="M92 78H102L104 90H90Z" fill="#eab308" />`
     ].join("");
   } else if (kind === "bulb") {
     shape = [
@@ -197,13 +197,13 @@ function renderStickerSvg(kind, text, uid) {
       `<path d="M60 10V18M24 26L30 32M96 26L90 32" stroke="#fff" stroke-width="8" stroke-linecap="round" />`
     ].join("");
     art = [
-      `<path d="M60 10V18M24 26L30 32M96 26L90 32" stroke="#ffd23f" stroke-width="5" stroke-linecap="round" />`,
-      `<circle cx="60" cy="52" r="30" fill="#ffd23f" />`,
-      `<path d="M44 43A19 19 0 0 1 60 32" fill="none" stroke="#fffdf8" stroke-width="5" stroke-linecap="round" />`,
-      `<path d="M51 64C51 56 55 52 60 52C65 52 69 56 69 64V76H51Z" fill="none" stroke="#ff6a2b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />`,
-      `<rect x="44" y="76" width="32" height="18" rx="6" fill="#5b7cff" />`,
-      `<rect x="48" y="92" width="24" height="10" rx="5" fill="#1d1c22" />`,
-      `<path d="M46 82H74M46 88H74" stroke="#fffdf8" stroke-width="2.5" stroke-linecap="round" opacity=".8" />`
+      `<path d="M60 10V18M24 26L30 32M96 26L90 32" stroke="#facc15" stroke-width="5" stroke-linecap="round" />`,
+      `<circle cx="60" cy="52" r="30" fill="#fde047" />`,
+      `<path d="M44 43A19 19 0 0 1 60 32" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" />`,
+      `<path d="M51 64C51 56 55 52 60 52C65 52 69 56 69 64V76H51Z" fill="none" stroke="#a16207" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />`,
+      `<rect x="44" y="76" width="32" height="18" rx="6" fill="#2563eb" />`,
+      `<rect x="48" y="92" width="24" height="10" rx="5" fill="#0f172a" />`,
+      `<path d="M46 82H74M46 88H74" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" opacity=".8" />`
     ].join("");
   } else if (kind === "diploma") {
     const rot = `transform="rotate(-24 60 60)"`;
@@ -214,13 +214,13 @@ function renderStickerSvg(kind, text, uid) {
     ].join("");
     art = [
       `<g ${rot}>`,
-      `<path d="M52 70L44 100L56 91L63 102L68 72Z" fill="#b0245e" />`,
-      `<path d="M63 72L72 100L79 90L90 98L76 68Z" fill="#d93878" />`,
-      `<rect x="14" y="42" width="92" height="32" rx="14" fill="#fff3d6" />`,
-      `<ellipse cx="96" cy="58" rx="8" ry="16" fill="#f3d69b" />`,
-      `<ellipse cx="96" cy="58" rx="4" ry="8" fill="#c99b52" />`,
-      `<rect x="53" y="40" width="16" height="36" rx="4" fill="#b0245e" />`,
-      `<path d="M26 53H45M26 61H42" stroke="#1e1b18" stroke-width="2.5" stroke-linecap="round" opacity=".25" />`,
+      `<path d="M52 70L44 100L56 91L63 102L68 72Z" fill="#1d4ed8" />`,
+      `<path d="M63 72L72 100L79 90L90 98L76 68Z" fill="#3b82f6" />`,
+      `<rect x="14" y="42" width="92" height="32" rx="14" fill="#ffffff" />`,
+      `<ellipse cx="96" cy="58" rx="8" ry="16" fill="#fef08a" />`,
+      `<ellipse cx="96" cy="58" rx="4" ry="8" fill="#eab308" />`,
+      `<rect x="53" y="40" width="16" height="36" rx="4" fill="#2563eb" />`,
+      `<path d="M26 53H45M26 61H42" stroke="#0f172a" stroke-width="2.5" stroke-linecap="round" opacity=".25" />`,
       `</g>`
     ].join("");
   } else if (kind === "openbook") {
@@ -229,15 +229,15 @@ function renderStickerSvg(kind, text, uid) {
       `<path d="M60 28Q85 20 104 30V88Q85 78 60 88Q35 78 16 88V30Q35 20 60 28Z" />`
     ].join("");
     art = [
-      `<rect x="10" y="30" width="100" height="64" rx="10" fill="#5b7cff" />`,
-      `<path d="M60 28Q84 20 103 30V86Q84 76 60 86Q36 76 17 86V30Q36 20 60 28Z" fill="#fffdf8" />`,
-      `<path d="M60 28V86" stroke="#d5dde8" stroke-width="3" />`,
-      `<path d="M26 42Q39 38 51 42M26 52Q39 48 51 52M26 62Q39 58 51 62M69 42Q81 38 94 42M69 52Q81 48 94 52M69 62Q81 58 94 62" fill="none" stroke="#1e1b18" stroke-width="3" stroke-linecap="round" opacity=".32" />`,
-      `<path d="M74 26V52L80 47L86 52V25Z" fill="#ff6a2b" />`
+      `<rect x="10" y="30" width="100" height="64" rx="10" fill="#2563eb" />`,
+      `<path d="M60 28Q84 20 103 30V86Q84 76 60 86Q36 76 17 86V30Q36 20 60 28Z" fill="#ffffff" />`,
+      `<path d="M60 28V86" stroke="#cbd5e1" stroke-width="3" />`,
+      `<path d="M26 42Q39 38 51 42M26 52Q39 48 51 52M26 62Q39 58 51 62M69 42Q81 38 94 42M69 52Q81 48 94 52M69 62Q81 58 94 62" fill="none" stroke="#0f172a" stroke-width="3" stroke-linecap="round" opacity=".32" />`,
+      `<path d="M74 26V52L80 47L86 52V25Z" fill="#facc15" />`
     ].join("");
   } else {
     shape = `<path d="${BURST}" />`;
-    art = `<path d="${BURST}" fill="#ff6a2b" /><path d="${starPath(13, 44, 33, 60, 60, 0.2, 4)}" fill="#ff8a4c" />${renderScriptText(text ?? "rise!", 60, 58, 62, "#1b1230", 3.4)}`;
+    art = `<path d="${BURST}" fill="#eab308" /><path d="${starPath(13, 44, 33, 60, 60, 0.2, 4)}" fill="#fde047" />${renderScriptText(text ?? "rise!", 60, 58, 62, "#0f172a", 3.4)}`;
   }
 
   return `
@@ -430,11 +430,11 @@ const DEFAULT_CONFIG = {
   ],
   height: "clamp(580px, 88svh, 860px)",
   wordmarkMaxHeight: "42svh",
-  paper: "#f7f3e8",
-  panel: "#4a6cf0",
-  ink: "#1e1b18",
-  cream: "#f7f3e8",
-  accent: "#ff6b4a"
+  paper: "#f6f8fc",
+  panel: "#2563eb",
+  ink: "#0f172a",
+  cream: "#ffffff",
+  accent: "#facc15"
 };
 
 export function createStickerFooterMarkup() {

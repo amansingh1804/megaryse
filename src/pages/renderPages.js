@@ -2,7 +2,7 @@ import {
   renderCoursesCardsMarkup,
   renderCategoryPillsMarkup,
   renderCoursesResultsSummary,
-  renderUniversityFilterPills
+  renderCoursesMoreMarkup
 } from "./coursesController.js";
 import {
   SITE_INFO,
@@ -105,7 +105,7 @@ export function renderAboutPage() {
         </div>
         <div class="life-gallery-grid">
           ${LIFE_AT_MEGARYSE.map((photo, index) => `
-            <button type="button" class="life-gallery-item reveal" data-lightbox-index="${index}" aria-label="View photo ${photo.id}: ${photo.caption}">
+            <button type="button" class="life-gallery-item ${photo.orientation === "landscape" ? "is-landscape" : "is-portrait"} reveal" data-lightbox-index="${index}" aria-label="View photo ${photo.id}: ${photo.caption}">
               <img src="${photo.src}" alt="Life at MegaRyse — ${photo.caption}" loading="lazy" />
               <span class="life-caption">${photo.caption}</span>
             </button>
@@ -150,25 +150,40 @@ export function renderUniversitiesPage(selectedCategory = "all") {
           `).join("")}
         </div>
 
-        <div class="university-grid">
-          ${filtered.map((uni, i) => `
-            <article class="university-card reveal tilt-card">
-              <div class="university-card-head">
-                <span class="university-index">0${i + 1}</span>
-                ${uni.admissionStatus ? `<span class="status-pill">Admissions ${uni.admissionStatus}</span>` : ""}
-              </div>
-              <div class="university-logo-box">
-                <img src="${uni.logo}" alt="${uni.name} logo" loading="lazy" />
-              </div>
-              <h3>${uni.name}</h3>
-              <strong>${uni.courseIds.length} programs · Based in ${uni.location}</strong>
-              <p>${uni.summary}</p>
-              <div class="university-card-actions">
-                <a href="/universities/${uni.slug}" data-route>University details <span>→</span></a>
-                <a href="/courses?university=${uni.slug}" data-route class="uni-courses-link">View courses ↗</a>
-              </div>
-            </article>
-          `).join("")}
+        <div class="university-showcase-list">
+          ${filtered.map((uni, i) => {
+            const uniCourses = getCoursesForUniversity(uni);
+            const visibleCourses = uniCourses.slice(0, 5);
+            const extraCount = uniCourses.length - visibleCourses.length;
+            return `
+              <article class="uni-showcase-card reveal tilt-card">
+                <div class="uni-showcase-media">
+                  <span class="uni-showcase-rank">0${i + 1}</span>
+                  <img src="${uni.logo}" alt="${uni.name} logo" loading="lazy" />
+                </div>
+
+                <div class="uni-showcase-body">
+                  <div class="uni-showcase-meta">
+                    <span class="uni-meta-loc">Accredited Partner · ${uni.location}</span>
+                    ${uni.admissionStatus ? `<span class="status-pill">Admissions ${uni.admissionStatus}</span>` : `<span class="uni-count-pill">${uniCourses.length} Online Programs</span>`}
+                  </div>
+                  <h3>${uni.name}</h3>
+                  <p>${uni.summary}</p>
+                  <div class="uni-degree-chips" aria-label="Offered programs">
+                    ${visibleCourses.map((c) => `
+                      <a class="uni-degree-chip" href="/universities/${uni.slug}/courses/${toCourseSlug(c.shortName)}" data-route>${c.shortName}</a>
+                    `).join("")}
+                    ${extraCount > 0 ? `<a class="uni-degree-chip is-more" href="/courses?university=${uni.slug}" data-route>+${extraCount} more</a>` : ""}
+                  </div>
+                </div>
+
+                <div class="uni-showcase-actions">
+                  <a class="button primary uni-btn-main" href="/universities/${uni.slug}" data-route>University Profile <span class="arrow">→</span></a>
+                  <a class="button secondary uni-btn-sub" href="/courses?university=${uni.slug}" data-route>View ${uniCourses.length} Courses ↗</a>
+                </div>
+              </article>
+            `;
+          }).join("")}
         </div>
       </div>
     </section>
@@ -287,7 +302,7 @@ export function renderUniversityDetailPage(slug) {
   `;
 }
 
-export function renderCoursesPage({ selectedCategory = "all", universitySlug = "", searchQuery = "" } = {}) {
+export function renderCoursesPage({ selectedCategory = "all", universitySlug = "", searchQuery = "", showAll = false } = {}) {
   const activeUni = universitySlug ? getUniversityBySlug(universitySlug) : null;
   const totalCount = activeUni ? getCoursesForUniversity(activeUni).length : COURSES.filter((c) => getUniversitiesForCourse(c.id).length > 0).length;
 
@@ -297,7 +312,7 @@ export function renderCoursesPage({ selectedCategory = "all", universitySlug = "
         <div class="source-hero-copy">
           ${shellEyebrow(activeUni ? `${activeUni.name} / Online Programs` : "Online Courses & Programs")}
           <h1 class="display" id="courses-hero-title">${activeUni ? `Courses at <span>${activeUni.name}</span>` : `Find the perfect <span>course</span> for your growth.`}</h1>
-          <p id="courses-hero-subtitle">${activeUni ? `${activeUni.location} · ${totalCount} accredited programs offered by ${activeUni.fullName}.` : "Search, filter by degree level or university, and compare fees and specializations inline."}</p>
+          <p id="courses-hero-subtitle">${activeUni ? `${activeUni.location} · ${totalCount} accredited programs offered by ${activeUni.fullName}.` : "Search, filter by degree level, and compare fees and specializations inline."}</p>
         </div>
       </div>
     </section>
@@ -326,21 +341,18 @@ export function renderCoursesPage({ selectedCategory = "all", universitySlug = "
               ${renderCategoryPillsMarkup({ category: selectedCategory, universitySlug })}
             </div>
           </div>
-
-          <div class="courses-filter-group">
-            <span class="filter-group-label">Partner University</span>
-            <div class="uni-pill-row" id="courses-uni-pills" role="group" aria-label="Filter courses by university">
-              ${renderUniversityFilterPills(universitySlug)}
-            </div>
-          </div>
         </div>
 
         <div class="courses-results-bar" id="courses-results-bar">
-          ${renderCoursesResultsSummary({ category: selectedCategory, universitySlug, query: searchQuery })}
+          ${renderCoursesResultsSummary({ category: selectedCategory, universitySlug, query: searchQuery, showAll })}
         </div>
 
         <div class="courses-grid-modern" id="courses-grid-container">
-          ${renderCoursesCardsMarkup({ category: selectedCategory, universitySlug, query: searchQuery })}
+          ${renderCoursesCardsMarkup({ category: selectedCategory, universitySlug, query: searchQuery, showAll })}
+        </div>
+
+        <div id="courses-more-container">
+          ${renderCoursesMoreMarkup({ category: selectedCategory, universitySlug, query: searchQuery, showAll })}
         </div>
       </div>
     </section>
