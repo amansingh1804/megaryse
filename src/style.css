@@ -465,7 +465,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 .story-card:nth-child(4n) { background: var(--yellow); }
 .story-card:nth-child(5n) { background: var(--lime); }
 .story-stars { color: var(--ink); letter-spacing: 2px; }
-.story-quote { font-size: clamp(20px, 2.2vw, 26px); margin: 22px 0; }
+.story-quote { font-family: var(--body); font-weight: 500; font-size: clamp(15px, 1.35vw, 17px); line-height: 1.55; letter-spacing: -.01em; margin: 20px 0; max-width: 100%; }
 .story-footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 .story-avatar-img { width: 42px; height: 42px; border-radius: 50%; object-fit: cover; border: 2px solid var(--ink); }
 .story-read-btn { padding: 8px 12px; border-radius: 999px; background: var(--ink); color: var(--paper); font-size: 11px; font-weight: 700; }

@@ -274,7 +274,7 @@ export function renderHomePage() {
               <p class="story-quote">“${t.quote}”</p>
               <div class="story-footer">
                 <div class="story-person">
-                  <img class="story-avatar-img" src="${t.avatar}" alt="${t.name}" loading="lazy" />
+                  <span class="story-face" aria-hidden="true">${t.initials}</span>
                   <div>
                     <div class="story-name">${t.name}</div>
                     <div class="story-role">${t.role}</div>

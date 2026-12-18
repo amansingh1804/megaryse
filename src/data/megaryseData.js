@@ -88,63 +88,57 @@ export const WHY_CHOOSE_FEATURES = [
 export const TESTIMONIALS = [
   {
     id: "001",
-    name: "Usha Rani S",
-    role: "MBA Graduate",
-    initials: "UR",
-    avatar: "/assets/student-usha.webp",
+    name: "Nihala",
+    role: "Working Professional",
+    initials: "NI",
     rating: 5,
-    quote: "Joining the MBA program through MegaRyse EduCntr was one of the best choices I made for my career.",
-    text: "Joining the MBA program through MegaRyse EduCntr was one of the best choices I made for my career. The classes helped me develop practical business skills, while the faculty provided valuable guidance and insights. I also connected with wonderful peers from diverse professional backgrounds, which broadened my perspective on leadership. Today, I feel more confident leading teams, making decisions, and solving complex challenges at work."
+    quote: "I honestly thought I needed an MBA if I wanted to grow. In my counselling session, we talked about what I do now, my experience and where I want to go next. That's when I understood which specialisation actually made sense for me.",
+    text: "I honestly thought I needed an MBA if I wanted to grow. In my counselling session, we talked about what I do now, my experience and where I want to go next. That's when I understood which specialisation actually made sense for me."
   },
   {
     id: "002",
-    name: "Vaishnavi",
-    role: "MBA Graduate",
-    initials: "VA",
-    avatar: "/assets/student-vaishnavi.webp",
+    name: "Nagma",
+    role: "Recent Graduate",
+    initials: "NA",
     rating: 5,
-    quote: "The practical learning and guidance helped me grow professionally and secure a better job shortly after graduating.",
-    text: "The MBA program with MegaRyse EduCntr taught me valuable skills and gave me the confidence to take the next step in my career. The practical learning and guidance helped me grow professionally, and I was fortunate to secure a better job shortly after graduating. Truly a great investment in my career!"
+    quote: "After graduation I was really confused. Should I start working or keep studying? Talking to the team helped me see my options clearly, and I feel much more sure about my decision now.",
+    text: "After graduation I was really confused. Should I start working or keep studying? Talking to the team helped me see my options clearly, and I feel much more sure about my decision now."
   },
   {
     id: "003",
-    name: "Vignesh",
-    role: "MBA Graduate",
-    initials: "VI",
-    avatar: "/assets/student-vignesh.webp",
+    name: "Adersh",
+    role: "Career Advancer",
+    initials: "AD",
     rating: 5,
-    quote: "I recently received a promotion, and I truly believe the MBA played an important role in achieving it.",
-    text: "It was a great experience with MegaRyse EduCntr. The MBA program contributed significantly to my professional growth and helped me build the skills and confidence needed to take the next step in my career. I recently received a promotion, and I truly believe the MBA played an important role in achieving it. A valuable investment in my career!"
+    quote: "What I liked was that they didn't jump straight to universities and courses. They first wanted to know what I was looking for in my career. That made a difference.",
+    text: "What I liked was that they didn't jump straight to universities and courses. They first wanted to know what I was looking for in my career. That made a difference."
   },
   {
     id: "004",
-    name: "Aashish",
-    role: "MBA Graduate",
-    initials: "AA",
-    avatar: "/assets/student-aashish.webp",
+    name: "Vaishnavi",
+    role: "Working Professional",
+    initials: "VA",
     rating: 5,
-    quote: "I truly attribute my recent promotion to what I learned through the MBA program at MegaRyse EduCntr.",
-    text: "I truly attribute my recent promotion to what I learned through the MBA program at MegaRyse EduCntr. During my interview, I was able to apply the soft skills and leadership insights gained from the early MBA courses, particularly when discussing generational differences in the workplace. The practical learning helped me approach the interview with greater confidence and demonstrate how I could effectively lead a diverse team. I believe that made a real difference in securing the promotion. Thank you, MegaRyse EduCntr!"
+    quote: "I'd been planning to study further for ages, but work kept getting in the way and I kept putting it off. My counsellor helped me figure out what I could realistically manage with my schedule, without giving up on my career goals.",
+    text: "I'd been planning to study further for ages, but work kept getting in the way and I kept putting it off. My counsellor helped me figure out what I could realistically manage with my schedule, without giving up on my career goals."
   },
   {
     id: "005",
-    name: "Pooja",
-    role: "MBA Student",
-    initials: "PO",
-    avatar: "/assets/student-pooja.webp",
+    name: "Karthik",
+    role: "Postgraduate Learner",
+    initials: "KA",
     rating: 5,
-    quote: "Quick responses, clear guidance, and zero confusion—highly recommended!",
-    text: "Excellent support from MegaRyse EduCntr throughout the admission process. The team was responsive, helpful, and made the entire process simple and hassle-free. Quick responses, clear guidance, and zero confusion—highly recommended!"
+    quote: "There are so many courses and universities online, it gets confusing fast. The team helped me shortlist based on my background and future plans. For once, I knew why I was choosing a programme and wasn't just doing what everyone else was.",
+    text: "There are so many courses and universities online, it gets confusing fast. The team helped me shortlist based on my background and future plans. For once, I knew why I was choosing a programme and wasn't just doing what everyone else was."
   },
   {
     id: "006",
-    name: "Pavan",
-    role: "MBA Student",
-    initials: "PA",
-    avatar: "/assets/student-pavan.webp",
+    name: "Ananya",
+    role: "Online Degree Learner",
+    initials: "AN",
     rating: 5,
-    quote: "They helped me choose the right university and secure a scholarship I wasn't even aware of.",
-    text: "The university comparison support from MegaRyse EduCntr made my admission journey so much easier. They helped me choose the right university and guided me through the process. I was also able to secure a scholarship that I wasn’t even aware of. Highly recommended!"
+    quote: "I appreciated how honest and unhurried the entire session felt. Instead of pushing a single option, my counsellor laid out fees, university approvals, and career outcomes side by side so I could decide with total clarity.",
+    text: "I appreciated how honest and unhurried the entire session felt. Instead of pushing a single option, my counsellor laid out fees, university approvals, and career outcomes side by side so I could decide with total clarity."
   }
 ];
 

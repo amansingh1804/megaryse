@@ -414,7 +414,7 @@ function openTestimonialModal(testimonialId) {
       <div class="modal-body-pad">
         <blockquote class="story-modal-quote">“${item.text}”</blockquote>
         <div class="story-modal-person">
-          <img src="${item.avatar}" alt="${item.name}" />
+          <span class="story-face" aria-hidden="true">${item.initials}</span>
           <div>
             <strong>${item.name}</strong>
             <span>${item.role} · MegaRyse EduCntr</span>
