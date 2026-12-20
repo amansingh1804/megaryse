@@ -803,14 +803,14 @@ export const UNIVERSITY_COURSE_DETAILS = {
         "3-year undergraduate programme structured across 6 semesters (144 credits)",
         "Core areas: Management, Finance, Marketing, Economics, and Business Analytics",
         "Strong foundation through Principles of Management, Financial Accounting, and Business Communication",
-        "Elective tracks available in Marketing & Finance (₹1,50,000) and Business Analytics (₹1,80,000)",
+        "Elective tracks available in Marketing & Finance and Business Analytics",
         "Industry-relevant curriculum including Digital Marketing, Time Series Forecasting, and Financial Analysis",
         "Modern IT-enabled learning environment and NMIMS CDOE alumni network access"
       ],
       specializations: ["Marketing & Finance", "Business Analytics"],
       subTracks: [
-        { slug: "bba-mf", label: "BBA (Marketing & Finance) — ₹1,50,000" },
-        { slug: "bba-ba", label: "BBA (Business Analytics Elective) — ₹1,80,000" }
+        { slug: "bba-mf", label: "BBA (Marketing & Finance)" },
+        { slug: "bba-ba", label: "BBA (Business Analytics Elective)" }
       ],
       eligibility: ["10+2 (or equivalent) or 3-year Diploma after 10th with minimum 50% (General) / 45% (SC/ST/OBC/PwD)."],
       fees: {

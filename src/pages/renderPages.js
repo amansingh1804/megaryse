@@ -259,7 +259,7 @@ export function renderUniversityDetailPage(slug) {
             <span class="eyebrow">Programs offered</span>
             <h2 class="display">Choose a program at <span>${uni.name}.</span></h2>
           </div>
-          <p>Select any program below to view full syllabus overview, eligibility criteria, fees, EMI, and specializations.</p>
+          <p>Select any program below to view full syllabus overview, eligibility criteria, financing options, and specializations.</p>
         </div>
 
         <div class="uni-grouped-courses">
@@ -312,7 +312,7 @@ export function renderCoursesPage({ selectedCategory = "postgraduate", universit
         <div class="source-hero-copy">
           ${shellEyebrow(activeUni ? `${activeUni.name} / Online Programs` : "Online Courses & Programs")}
           <h1 class="display" id="courses-hero-title">${activeUni ? `Courses at <span>${activeUni.name}</span>` : `Find the perfect <span>course</span> for your growth.`}</h1>
-          <p id="courses-hero-subtitle">${activeUni ? `${activeUni.location} · ${totalCount} accredited programs offered by ${activeUni.fullName}.` : "Search, filter by degree level, and compare fees and specializations inline."}</p>
+          <p id="courses-hero-subtitle">${activeUni ? `${activeUni.location} · ${totalCount} accredited programs offered by ${activeUni.fullName}.` : "Search, filter by degree level, and compare specializations inline."}</p>
         </div>
       </div>
     </section>
@@ -482,7 +482,7 @@ export function renderCourseDetailPage(universitySlug, courseSlug) {
         <div class="admissions-panel reveal">
           <div class="admissions-header">
             <div>
-              <span class="eyebrow" style="color:var(--lime)">Admissions &amp; Fee Structure</span>
+              <span class="eyebrow" style="color:var(--lime)">Admissions &amp; Financing</span>
               <h2 class="display" style="color:var(--paper)">Programme Structure &amp; <span>Admissions</span></h2>
             </div>
             <div class="uni-badges-row">
@@ -507,14 +507,12 @@ export function renderCourseDetailPage(universitySlug, courseSlug) {
             </div>
 
             <div class="admissions-col">
-              <h3>Application &amp; Programme Fee</h3>
-              ${fees ? `
+              <h3>Financing &amp; Admissions Support</h3>
+              ${fees?.paymentModes ? `
                 <div class="fee-cards">
-                  ${fees.applicationFee ? `<div class="fee-card"><span>Application Fee</span><strong>${fees.applicationFee}</strong></div>` : ""}
-                  ${fees.totalFee ? `<div class="fee-card"><span>Total Programme Fee</span><strong>${fees.totalFee}</strong></div>` : ""}
-                  ${fees.paymentModes ? `<div class="fee-card"><span>Financing &amp; EMI</span><strong>${fees.paymentModes}</strong></div>` : ""}
+                  <div class="fee-card"><span>Financing &amp; EMI</span><strong>${fees.paymentModes}</strong></div>
                 </div>
-              ` : `<p>Speak with our admissions team for the latest semester fee breakdown and no-cost EMI plans.</p>`}
+              ` : `<p>Speak with our admissions team for personalized programme guidance, scholarships, and no-cost EMI plans.</p>`}
               <div style="margin-top:20px">
                 <button class="button primary" type="button" data-open-enquire data-enquire-course="${baseCourse?.fullName ? `${baseCourse.fullName} (${baseCourse.shortName})` : title}">Apply with MegaRyse Support ↗</button>
               </div>

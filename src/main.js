@@ -792,7 +792,7 @@ function initCoursesInteractions() {
     if (heroSubtitle) {
       heroSubtitle.textContent = activeUni
         ? `${activeUni.location} · ${activeUni.courseIds.length} accredited programs offered by ${activeUni.fullName}.`
-        : "Search, filter by degree level, and compare fees and specializations inline.";
+        : "Search, filter by degree level, and compare specializations inline.";
     }
 
     if (categoryBox) {

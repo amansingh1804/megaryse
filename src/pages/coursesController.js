@@ -18,15 +18,37 @@ function escapeHtml(str = "") {
     .replace(/"/g, "&quot;");
 }
 
+const FEATURED_COURSE_ORDER = {
+  postgraduate: [5, 6, 21],   // MBA, MCA, M.Sc Data Science
+  undergraduate: [1, 2, 3],   // B.Com, BBA, BCA
+  professional: [31, 35, 16]  // TAILP (IIT Delhi), SMP (IIM Kozhikode), CPHAHM
+};
+
+function sortWithFeaturedFirst(list, category) {
+  const priority = FEATURED_COURSE_ORDER[category];
+  if (!priority?.length) return list;
+  return [...list].sort((a, b) => {
+    const ai = priority.indexOf(a.id);
+    const bi = priority.indexOf(b.id);
+    if (ai !== -1 && bi !== -1) return ai - bi;
+    if (ai !== -1) return -1;
+    if (bi !== -1) return 1;
+    return 0;
+  });
+}
+
 function getFilteredCourses({ category, universitySlug, query }) {
   const activeUni = universitySlug ? getUniversityBySlug(universitySlug) : null;
   const baseCourses = activeUni
     ? getCoursesForUniversity(activeUni)
     : COURSES.filter((c) => getUniversitiesForCourse(c.id).length > 0 || Boolean(c.school));
 
-  const byCategory = category === "all"
-    ? baseCourses
-    : baseCourses.filter((c) => (CATEGORY_MAP[category] || []).includes(c.category));
+  const byCategory = sortWithFeaturedFirst(
+    category === "all"
+      ? baseCourses
+      : baseCourses.filter((c) => (CATEGORY_MAP[category] || []).includes(c.category)),
+    category
+  );
 
   const q = query.trim().toLowerCase();
   if (!q) return { activeUni, baseCourses, list: byCategory };
@@ -79,7 +101,7 @@ export function renderCoursesCardsMarkup({ category = "postgraduate", university
           <div class="course-badge-pill">${escapeHtml(course.shortName)}</div>
           <div class="course-meta-pills">
             ${course.school ? `<span>${escapeHtml(course.school)}</span>` : ""}
-            <span>${escapeHtml(course.programFee ? course.programFee : duration)}</span>
+            <span>${escapeHtml(duration)}</span>
             ${!course.school ? `<span>${escapeHtml(mode)}</span>` : ""}
           </div>
         </div>
@@ -99,7 +121,7 @@ export function renderCoursesCardsMarkup({ category = "postgraduate", university
 
         <div class="course-card-actions">
           <button type="button" class="quick-compare-btn" data-toggle-drawer="${course.id}" aria-expanded="false">
-            <span>${isExecCert ? "Fee &amp; intake details" : activeUni ? "Quick fees &amp; eligibility" : `Compare ${offeringUnis.length} ${offeringUnis.length === 1 ? "university" : "universities"}`}</span>
+            <span>${isExecCert ? "Intake &amp; programme details" : activeUni ? "Quick details &amp; eligibility" : `Compare ${offeringUnis.length} ${offeringUnis.length === 1 ? "university" : "universities"}`}</span>
             <em aria-hidden="true">▾</em>
           </button>
 
@@ -115,7 +137,7 @@ export function renderCoursesCardsMarkup({ category = "postgraduate", university
             ${isExecCert ? `
               <div class="quick-uni-snapshot">
                 <div><span>School</span><strong>${escapeHtml(course.school)}</strong></div>
-                <div><span>Program Fee</span><strong>${escapeHtml(course.programFee || "Contact counselor")}</strong></div>
+                <div><span>Mode</span><strong>${escapeHtml(course.mode || "Online Executive")}</strong></div>
                 <div><span>Frequency</span><strong>${escapeHtml(course.frequency || "2x / year")}</strong></div>
               </div>
               <div class="quick-drawer-footer">
@@ -123,13 +145,13 @@ export function renderCoursesCardsMarkup({ category = "postgraduate", university
               </div>
             ` : activeUni && detail ? `
               <div class="quick-uni-snapshot">
-                <div><span>Total Fee</span><strong>${escapeHtml(detail.fees?.totalFee || "Contact counselor")}</strong></div>
-                <div><span>Application Fee</span><strong>${escapeHtml(detail.fees?.applicationFee || "—")}</strong></div>
+                <div><span>Duration</span><strong>${escapeHtml(duration)}</strong></div>
+                <div><span>Mode</span><strong>${escapeHtml(mode)}</strong></div>
                 <div><span>Financing</span><strong>${escapeHtml(detail.fees?.paymentModes || "No-cost EMI available")}</strong></div>
               </div>
               ${detail.eligibility?.length ? `<p class="quick-elig"><strong>Eligibility:</strong> ${escapeHtml(detail.eligibility[0])}</p>` : ""}
               <div class="quick-drawer-footer">
-                <a class="button primary" href="/universities/${activeUni.slug}/courses/${slug}" data-route>Open Full Syllabus &amp; Fees ↗</a>
+                <a class="button primary" href="/universities/${activeUni.slug}/courses/${slug}" data-route>Open Full Syllabus &amp; Details ↗</a>
                 <button type="button" class="button secondary" data-open-enquire data-enquire-course="${escapeHtml(`${course.fullName} (${course.shortName})`)}">Enquire Now</button>
               </div>
             ` : `
@@ -141,7 +163,7 @@ export function renderCoursesCardsMarkup({ category = "postgraduate", university
                       <img src="${u.logo}" alt="${escapeHtml(u.name)}" loading="lazy" />
                       <div>
                         <strong>${escapeHtml(u.name)}</strong>
-                        <span>${escapeHtml(uDetail?.fees?.totalFee || uDetail?.duration || course.duration)}</span>
+                        <span>${escapeHtml(uDetail?.duration || course.duration)}</span>
                       </div>
                       <em>View →</em>
                     </a>
