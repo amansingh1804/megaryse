@@ -251,10 +251,9 @@ export const CAREER_OPENINGS = [
 ];
 
 export const COURSE_CATEGORIES = [
-  { id: "all", label: "All Programs" },
-  { id: "undergraduate", label: "Undergraduate Programs" },
-  { id: "postgraduate", label: "Postgraduate Programs" },
-  { id: "professional", label: "Certifications" }
+  { id: "postgraduate", label: "Masters" },
+  { id: "undergraduate", label: "Bachelors" },
+  { id: "professional", label: "Certification" }
 ];
 
 export const CATEGORY_MAP = {

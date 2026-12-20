@@ -261,7 +261,7 @@ function setMobileMenuOpen(open) {
   }
 }
 
-let currentCourseFilter = "all";
+let currentCourseFilter = "postgraduate";
 let currentUniCategory = "all";
 let currentCourseUniSlug = "";
 let currentCourseQuery = "";
@@ -756,7 +756,7 @@ function initCoursesInteractions() {
   function bindCategoryEvents() {
     categoryBox?.querySelectorAll("[data-course-category]").forEach((btn) => {
       btn.addEventListener("click", () => {
-        currentCourseFilter = btn.dataset.courseCategory || "all";
+        currentCourseFilter = btn.dataset.courseCategory || "postgraduate";
         showAllCourses = false;
         updateCoursesView(true);
       });
@@ -773,7 +773,7 @@ function initCoursesInteractions() {
   }
 
   function resetAllFilters() {
-    currentCourseFilter = "all";
+    currentCourseFilter = "postgraduate";
     currentCourseUniSlug = "";
     currentCourseQuery = "";
     showAllCourses = false;
@@ -802,9 +802,10 @@ function initCoursesInteractions() {
       });
       // Ensure active category is still valid for selected university
       if (!categoryBox.querySelector(".filter-chip.is-active")) {
-        currentCourseFilter = "all";
+        const firstChip = categoryBox.querySelector("[data-course-category]");
+        currentCourseFilter = firstChip?.dataset.courseCategory || "postgraduate";
         categoryBox.innerHTML = renderCategoryPillsMarkup({
-          category: "all",
+          category: currentCourseFilter,
           universitySlug: currentCourseUniSlug
         });
       }
@@ -956,7 +957,7 @@ function renderCurrentRoute(scrollToTop = true) {
   const catParam = url.searchParams.get("category");
   if (pathname === "/courses") {
     if (uniParam !== null) currentCourseUniSlug = uniParam;
-    if (catParam !== null && ["all", "undergraduate", "postgraduate", "professional"].includes(catParam)) {
+    if (catParam !== null && ["postgraduate", "undergraduate", "professional"].includes(catParam)) {
       currentCourseFilter = catParam;
     }
   }

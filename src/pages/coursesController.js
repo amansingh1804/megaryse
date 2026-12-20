@@ -46,7 +46,7 @@ function getFilteredCourses({ category, universitySlug, query }) {
 
 export const DEFAULT_COURSES_LIMIT = 3;
 
-export function renderCoursesCardsMarkup({ category = "all", universitySlug = "", query = "", showAll = false }) {
+export function renderCoursesCardsMarkup({ category = "postgraduate", universitySlug = "", query = "", showAll = false }) {
   const { activeUni, list } = getFilteredCourses({ category, universitySlug, query });
 
   if (!list.length) {
@@ -156,17 +156,15 @@ export function renderCoursesCardsMarkup({ category = "all", universitySlug = ""
   }).join("");
 }
 
-export function renderCategoryPillsMarkup({ category = "all", universitySlug = "" }) {
+export function renderCategoryPillsMarkup({ category = "postgraduate", universitySlug = "" }) {
   const activeUni = universitySlug ? getUniversityBySlug(universitySlug) : null;
   const baseCourses = activeUni
     ? getCoursesForUniversity(activeUni)
     : COURSES.filter((c) => getUniversitiesForCourse(c.id).length > 0 || Boolean(c.school));
 
   return COURSE_CATEGORIES.map((cat) => {
-    const count = cat.id === "all"
-      ? baseCourses.length
-      : baseCourses.filter((c) => (CATEGORY_MAP[cat.id] || []).includes(c.category)).length;
-    if (activeUni && cat.id !== "all" && count === 0) return "";
+    const count = baseCourses.filter((c) => (CATEGORY_MAP[cat.id] || []).includes(c.category)).length;
+    if (activeUni && count === 0) return "";
     return `
       <button type="button" class="filter-chip ${category === cat.id ? "is-active" : ""}" data-course-category="${cat.id}">
         ${escapeHtml(cat.label)} <span class="chip-count">${count}</span>
@@ -175,10 +173,10 @@ export function renderCategoryPillsMarkup({ category = "all", universitySlug = "
   }).join("");
 }
 
-export function renderCoursesResultsSummary({ category = "all", universitySlug = "", query = "", showAll = false }) {
+export function renderCoursesResultsSummary({ category = "postgraduate", universitySlug = "", query = "", showAll = false }) {
   const { activeUni, list } = getFilteredCourses({ category, universitySlug, query });
   const visibleCount = showAll ? list.length : Math.min(list.length, DEFAULT_COURSES_LIMIT);
-  const hasActiveFilter = category !== "all" || Boolean(universitySlug) || Boolean(query.trim());
+  const hasActiveFilter = Boolean(universitySlug) || Boolean(query.trim());
 
   return `
     <div class="results-summary-left">
@@ -190,7 +188,7 @@ export function renderCoursesResultsSummary({ category = "all", universitySlug =
   `;
 }
 
-export function renderCoursesMoreMarkup({ category = "all", universitySlug = "", query = "", showAll = false }) {
+export function renderCoursesMoreMarkup({ category = "postgraduate", universitySlug = "", query = "", showAll = false }) {
   const { list } = getFilteredCourses({ category, universitySlug, query });
   if (list.length <= DEFAULT_COURSES_LIMIT) return "";
 

@@ -145,7 +145,7 @@ export function renderUniversitiesPage(selectedCategory = "all") {
     <section class="section source-section">
       <div class="container">
         <div class="filter-row source-pills" role="group" aria-label="Filter universities by program stream">
-          ${COURSE_CATEGORIES.map((cat) => `
+          ${[{ id: "all", label: "All" }, ...COURSE_CATEGORIES].map((cat) => `
             <button type="button" class="filter-chip ${selectedCategory === cat.id ? "is-active" : ""}" data-uni-category="${cat.id}">${cat.label}</button>
           `).join("")}
         </div>
@@ -302,7 +302,7 @@ export function renderUniversityDetailPage(slug) {
   `;
 }
 
-export function renderCoursesPage({ selectedCategory = "all", universitySlug = "", searchQuery = "", showAll = false } = {}) {
+export function renderCoursesPage({ selectedCategory = "postgraduate", universitySlug = "", searchQuery = "", showAll = false } = {}) {
   const activeUni = universitySlug ? getUniversityBySlug(universitySlug) : null;
   const totalCount = activeUni ? getCoursesForUniversity(activeUni).length : COURSES.filter((c) => getUniversitiesForCourse(c.id).length > 0).length;
 
