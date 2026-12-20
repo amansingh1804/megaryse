@@ -59,8 +59,8 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 .nav-links a:hover, .nav-links a.is-active { color: var(--ink); }
 .nav-links a.is-active { text-decoration: underline; text-decoration-color: var(--purple); text-decoration-thickness: 2px; text-underline-offset: 6px; }
 .nav-actions-group { display: flex; align-items: center; gap: 8px; }
-.brand-logo-img { height: 68px; width: auto; object-fit: contain; display: block; }
-.footer-logo-img { height: 48px; width: auto; object-fit: contain; display: block; }
+.brand-logo-img { height: 68px; width: auto; object-fit: contain; display: block; filter: saturate(1.75) contrast(1.18) brightness(0.96) drop-shadow(0 1px 1px rgba(15,23,42,.18)); }
+.footer-logo-img { height: 48px; width: auto; object-fit: contain; display: block; filter: saturate(1.75) contrast(1.15) brightness(1.04); }
 .nav-cta, .button { display: inline-flex; align-items: center; justify-content: center; gap: 9px; border-radius: 999px; font-weight: 700; transition: transform .2s ease, background .2s ease, color .2s ease, box-shadow .2s ease; }
 .nav-cta { padding: 12px 18px; background: var(--ink); color: var(--paper); font-size: 12px; }
 .nav-cta:hover, .button:hover { transform: translateY(-3px); box-shadow: 0 10px 20px rgba(30,27,24,.16); }
@@ -762,7 +762,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 .mobile-drawer-backdrop.is-open .mobile-drawer { transform: translateY(0) scale(1); }
 
 .mobile-drawer-head { display: flex; align-items: center; justify-content: space-between; padding-bottom: 14px; border-bottom: 1px dashed rgba(30,27,24,.2); }
-.mobile-drawer-logo { height: 48px; width: auto; object-fit: contain; display: block; }
+.mobile-drawer-logo { height: 48px; width: auto; object-fit: contain; display: block; filter: saturate(1.75) contrast(1.15) brightness(1.08); }
 .mobile-drawer-close { width: 40px; height: 40px; border-radius: 50%; background: var(--ink); color: var(--lime); font-size: 24px; line-height: 1; display: grid; place-items: center; transition: transform .2s ease; }
 .mobile-drawer-close:hover { transform: rotate(90deg); }
 
