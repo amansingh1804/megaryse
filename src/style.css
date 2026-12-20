@@ -788,12 +788,18 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   .hero::before { width: 240px; height: 240px; right: -80px; top: 10px; }
   .hero-actions { flex-direction: column; width: 100%; }
   .hero-actions .button { width: 100%; }
-  .hero-art { width: 100%; padding: 0; }
-  .hero-edu-stage { padding: 10px 0 18px; }
-  .hero-edu-card { padding: 14px; border-radius: 22px; box-shadow: 0 18px 38px rgba(15,23,42,.2), 8px 8px 0 var(--purple); }
-  .hero-edu-media { height: 190px; }
-  .hero-edu-links { grid-template-columns: 1fr; gap: 6px; }
-  .hero-hover-card { position: static; width: 100%; margin-top: 10px; }
+  .hero-art { width: 100%; padding: 0; overflow: hidden; }
+  .hero-edu-stage { display: flex; flex-direction: column; gap: 12px; width: 100%; padding: 6px 8px 14px 0; }
+  .hero-edu-card { width: 100%; padding: 14px; border-radius: 22px; box-shadow: 0 14px 28px rgba(15,23,42,.18), 6px 6px 0 var(--purple); }
+  .hero-edu-top { flex-wrap: wrap; gap: 6px; padding-bottom: 10px; }
+  .hero-edu-media { height: auto; margin: 12px 0; padding: 10px 10px 0; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+  .hero-edu-media img { height: 150px; width: 100%; object-fit: contain; padding: 0; }
+  .hero-edu-caption { position: static; width: calc(100% + 20px); margin: 0 -10px; border-radius: 0 0 16px 16px; border: 0; border-top: 1px solid rgba(255,255,255,.12); transform: none; opacity: 1; padding: 10px 12px; text-align: center; }
+  .hero-edu-links { grid-template-columns: 1fr; gap: 7px; }
+  .hero-edu-pill { padding: 10px 12px; }
+  .hero-hover-card { position: static; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; width: 100%; min-width: 0; margin: 0; padding: 12px 14px; box-shadow: 4px 4px 0 var(--ink); }
+  .hero-hover-card .hhc-title { font-size: 13px; }
+  .hero-hover-card .hhc-default { font-size: 11px; }
   .ticker { padding: 12px 0; }
   .ticker-track { font-size: 15px; gap: 22px; }
   .home-metrics-band { padding: 28px 0; }
