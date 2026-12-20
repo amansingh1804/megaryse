@@ -21,8 +21,8 @@ export function renderHomePage() {
     <section class="hero">
       <div class="container hero-grid">
         <div class="hero-copy">
-          <span class="eyebrow hero-eyebrow">${SITE_INFO.heroBadge} · ${SITE_INFO.location}</span>
-          <h1 class="display hero-title">Advance your career with <span class="accent">accredited</span> online degrees.</h1>
+          <span class="eyebrow hero-eyebrow">${SITE_INFO.heroBadge}</span>
+          <h1 class="display hero-title">Your Dream,<br /><span class="accent">Our Team.</span></h1>
           <p class="hero-subtitle">${SITE_INFO.heroSubtitle}</p>
           <div class="hero-actions">
             <a class="button primary" href="/courses" data-route>Explore Programs <span class="arrow">↗</span></a>
