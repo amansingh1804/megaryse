@@ -88,18 +88,18 @@ export const WHY_CHOOSE_FEATURES = [
 export const TESTIMONIALS = [
   {
     id: "001",
-    name: "Nihala",
+    name: "Nagma",
     role: "Working Professional",
-    initials: "NI",
+    initials: "NA",
     rating: 5,
     quote: "I honestly thought I needed an MBA if I wanted to grow. In my counselling session, we talked about what I do now, my experience and where I want to go next. That's when I understood which specialisation actually made sense for me.",
     text: "I honestly thought I needed an MBA if I wanted to grow. In my counselling session, we talked about what I do now, my experience and where I want to go next. That's when I understood which specialisation actually made sense for me."
   },
   {
     id: "002",
-    name: "Nagma",
-    role: "Recent Graduate",
-    initials: "NA",
+    name: "Nihala",
+    role: "Working Professional",
+    initials: "NI",
     rating: 5,
     quote: "After graduation I was really confused. Should I start working or keep studying? Talking to the team helped me see my options clearly, and I feel much more sure about my decision now.",
     text: "After graduation I was really confused. Should I start working or keep studying? Talking to the team helped me see my options clearly, and I feel much more sure about my decision now."
