@@ -222,7 +222,6 @@ app.innerHTML = `
           </span>
           <span class="scholarship-bell-label">Scholarship Alert</span>
         </button>
-        <button type="button" class="scholarship-bell-close" id="scholarship-bell-close" aria-label="Remove scholarship alert" title="Remove">×</button>
       </div>
     </div>
 
@@ -1106,33 +1105,10 @@ mobileDrawer?.addEventListener("click", (event) => {
 });
 
 const floatingActions = document.querySelector(".floating-actions");
-const scholarshipWrap = document.querySelector("#scholarship-alert-wrap");
 const scholarshipBellBtn = document.querySelector("#scholarship-bell-btn");
-const scholarshipCloseBtn = document.querySelector("#scholarship-bell-close");
-
-try {
-  if (sessionStorage.getItem("megaryse_scholarship_dismissed") === "1") {
-    scholarshipWrap?.remove();
-  }
-} catch {
-  // ignore storage errors
-}
 
 scholarshipBellBtn?.addEventListener("click", () => {
   openEnquireModal("", { eyebrow: "Scholarship Alert · Free Counselling" });
-});
-
-scholarshipCloseBtn?.addEventListener("click", (event) => {
-  event.stopPropagation();
-  try {
-    sessionStorage.setItem("megaryse_scholarship_dismissed", "1");
-  } catch {
-    // ignore storage errors
-  }
-  if (scholarshipWrap) {
-    scholarshipWrap.classList.add("is-removed");
-    window.setTimeout(() => scholarshipWrap.remove(), 220);
-  }
 });
 
 const ticketFooterEl = document.querySelector("#mega-ticket-footer");
