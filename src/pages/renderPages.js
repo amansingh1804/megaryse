@@ -1,8 +1,11 @@
 import {
   renderCoursesCardsMarkup,
+  renderCoursesListMarkup,
   renderCategoryPillsMarkup,
   renderCoursesResultsSummary,
-  renderCoursesMoreMarkup
+  renderCoursesMoreMarkup,
+  getCategorySlug,
+  getCategoryFromSlug
 } from "./coursesController.js";
 import {
   SITE_INFO,
@@ -296,6 +299,67 @@ export function renderUniversityDetailPage(slug) {
         <div class="section-cta-row reveal">
           <a class="button primary" href="/courses?university=${uni.slug}" data-route>Browse All ${uni.name} Courses →</a>
           <button class="button secondary" type="button" data-open-enquire>Enquire for ${uni.name} ↗</button>
+        </div>
+      </div>
+    </section>
+  `;
+}
+
+export function renderCategoryCoursesPage(categorySlug, { universitySlug = "", searchQuery = "" } = {}) {
+  const category = getCategoryFromSlug(categorySlug) || COURSE_CATEGORIES[0];
+  const activeUni = universitySlug ? getUniversityBySlug(universitySlug) : null;
+  const baseCourses = activeUni
+    ? getCoursesForUniversity(activeUni)
+    : COURSES.filter((c) => getUniversitiesForCourse(c.id).length > 0 || Boolean(c.school));
+  const totalInCategory = baseCourses.filter((c) => (CATEGORY_MAP[category.id] || []).includes(c.category)).length;
+
+  return `
+    <section class="source-page source-hero courses-hero-compact">
+      <div class="container">
+        <div class="source-hero-copy">
+          <a href="/courses" data-route class="back-link">← Back to Courses</a>
+          ${shellEyebrow(activeUni ? `${activeUni.name} / ${category.label}` : `Courses / ${category.label}`)}
+          <h1 class="display">All <span>${category.label}</span> Programs</h1>
+          <p>${totalInCategory} ${totalInCategory === 1 ? "program" : "programs"} listed${activeUni ? ` at ${activeUni.fullName}` : " across our partner universities and institutes"}. Browse in list view and expand any row for quick details.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section source-section courses-catalog-section">
+      <div class="container">
+        <div class="courses-control-panel courses-list-controls">
+          <div class="courses-search-row">
+            <div class="courses-search-box">
+              <span class="search-icon" aria-hidden="true">⌕</span>
+              <input
+                type="search"
+                id="category-list-search"
+                data-category-id="${category.id}"
+                data-university-slug="${universitySlug}"
+                value="${searchQuery.replace(/"/g, "&quot;")}"
+                placeholder="Search ${category.label.toLowerCase()} programs, specializations, or universities..."
+                autocomplete="off"
+              />
+            </div>
+            <button type="button" class="button primary" data-open-enquire>Free Counseling ↗</button>
+          </div>
+
+          <div class="filter-row source-pills category-switch-links" role="navigation" aria-label="Switch program category">
+            ${COURSE_CATEGORIES.map((cat) => {
+              const slug = getCategorySlug(cat.id);
+              const href = universitySlug ? `/courses/${slug}?university=${encodeURIComponent(universitySlug)}` : `/courses/${slug}`;
+              const count = baseCourses.filter((c) => (CATEGORY_MAP[cat.id] || []).includes(c.category)).length;
+              return `
+                <a href="${href}" data-route class="filter-chip ${cat.id === category.id ? "is-active" : ""}">
+                  ${cat.label} <span class="chip-count">${count}</span>
+                </a>
+              `;
+            }).join("")}
+          </div>
+        </div>
+
+        <div class="course-list-stack" id="category-list-stack">
+          ${renderCoursesListMarkup({ category: category.id, universitySlug, query: searchQuery })}
         </div>
       </div>
     </section>

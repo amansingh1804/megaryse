@@ -16,15 +16,18 @@ import {
   renderUniversitiesPage,
   renderUniversityDetailPage,
   renderCoursesPage,
+  renderCategoryCoursesPage,
   renderCourseDetailPage,
   renderCareersPage,
   renderContactPage
 } from "./pages/renderPages.js";
 import {
   renderCoursesCardsMarkup,
+  renderCoursesListMarkup,
   renderCategoryPillsMarkup,
   renderCoursesResultsSummary,
-  renderCoursesMoreMarkup
+  renderCoursesMoreMarkup,
+  getCategoryFromSlug
 } from "./pages/coursesController.js";
 import { createTicketFooterMarkup, initTicketFooter } from "./components/ticketFooter.js";
 
@@ -696,6 +699,13 @@ function updateSeo(pathname) {
     const uni = getUniversityBySlug(uSlug);
     title = `${cSlug.toUpperCase()} at ${uni?.name || "Partner University"} | MegaRyse`;
     desc = "Program overview, eligibility, fees, and specializations for this online degree. Apply with MegaRyse counselling support.";
+  } else if (pathname.startsWith("/courses/")) {
+    const cSlug = pathname.split("/")[2];
+    const cat = getCategoryFromSlug(cSlug);
+    if (cat) {
+      title = `All ${cat.label} Programs | MegaRyse`;
+      desc = `Browse all ${cat.label.toLowerCase()} programs in a clean list view across MegaRyse partner universities and institutes.`;
+    }
   } else if (pathname.startsWith("/universities/")) {
     const uSlug = pathname.split("/")[2];
     const uni = getUniversityBySlug(uSlug);
@@ -764,12 +774,7 @@ function initCoursesInteractions() {
   }
 
   function bindMoreEvents() {
-    moreContainer?.querySelectorAll("[data-toggle-more-courses]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        showAllCourses = !showAllCourses;
-        updateCoursesView(true);
-      });
-    });
+    if (moreContainer) bindRouteLinks(moreContainer);
   }
 
   function resetAllFilters() {
@@ -867,6 +872,57 @@ function initCoursesInteractions() {
   });
 }
 
+function initCategoryListInteractions() {
+  const stack = mainEl.querySelector("#category-list-stack");
+  const searchInput = mainEl.querySelector("#category-list-search");
+  if (!stack) return;
+
+  const categoryId = searchInput?.dataset.categoryId || "postgraduate";
+  const universitySlug = searchInput?.dataset.universitySlug || "";
+
+  function bindRows() {
+    bindRouteLinks(stack);
+
+    stack.querySelectorAll("[data-course-modal]").forEach((btn) => {
+      btn.addEventListener("click", () => openCourseUniversitiesModal(btn.dataset.courseModal));
+    });
+
+    stack.querySelectorAll("[data-open-enquire]").forEach((btn) => {
+      btn.addEventListener("click", () => openEnquireModal(btn.dataset.enquireCourse || ""));
+    });
+
+    stack.querySelectorAll("[data-toggle-drawer]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const id = btn.dataset.toggleDrawer;
+        const drawer = stack.querySelector(`#course-drawer-${id}`);
+        if (!drawer) return;
+        const isOpen = !drawer.hidden;
+        drawer.hidden = isOpen;
+        btn.setAttribute("aria-expanded", String(!isOpen));
+        btn.classList.toggle("is-open", !isOpen);
+      });
+    });
+
+    stack.querySelectorAll("[data-reset-list-search]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (searchInput) searchInput.value = "";
+        updateList("");
+      });
+    });
+  }
+
+  function updateList(query) {
+    stack.innerHTML = renderCoursesListMarkup({ category: categoryId, universitySlug, query });
+    bindRows();
+  }
+
+  searchInput?.addEventListener("input", (event) => {
+    updateList(event.target.value || "");
+  });
+
+  bindRows();
+}
+
 function attachPageHandlers(pathname) {
   bindRouteLinks(mainEl);
 
@@ -928,6 +984,8 @@ function attachPageHandlers(pathname) {
   // Redesigned interactive Courses page (smooth partial updates, no page flash)
   if (pathname === "/courses") {
     initCoursesInteractions();
+  } else if (pathname.startsWith("/courses/")) {
+    initCategoryListInteractions();
   }
 
   // Forms
@@ -965,6 +1023,7 @@ function renderCurrentRoute(scrollToTop = true) {
   let html = "";
   const courseDetailMatch = pathname.match(/^\/universities\/([^/]+)\/courses\/([^/]+)$/);
   const uniDetailMatch = pathname.match(/^\/universities\/([^/]+)$/);
+  const categoryCoursesMatch = pathname.match(/^\/courses\/([^/]+)$/);
 
   if (pathname === "/") {
     html = renderHomePage();
@@ -976,6 +1035,11 @@ function renderCurrentRoute(scrollToTop = true) {
     html = renderCourseDetailPage(courseDetailMatch[1], courseDetailMatch[2]);
   } else if (uniDetailMatch) {
     html = renderUniversityDetailPage(uniDetailMatch[1]);
+  } else if (categoryCoursesMatch) {
+    html = renderCategoryCoursesPage(categoryCoursesMatch[1], {
+      universitySlug: uniParam || "",
+      searchQuery: ""
+    });
   } else if (pathname === "/courses") {
     html = renderCoursesPage({
       selectedCategory: currentCourseFilter,
