@@ -7,7 +7,7 @@ export const SITE_INFO = {
   heroSubtitle: "Accredited online degrees with 1-on-1 guidance and zero-cost EMI.",
   location: "Bangalore, India",
   email: "careeradvisor@megaryse.com",
-  hrEmail: "hr@megaryse.com",
+  hrEmail: "careeradvisor@megaryse.com",
   phone: "+91 87480 34720",
   phoneHref: "tel:+918748034720",
   whatsappNumber: "+91 84318 67374",
