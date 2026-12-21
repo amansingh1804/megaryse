@@ -133,12 +133,13 @@ export const TESTIMONIALS = [
   },
   {
     id: "006",
-    name: "Ananya",
-    role: "Online Degree Learner",
-    initials: "AN",
+    name: "Prapti",
+    role: "Working Professional",
+    initials: "PR",
+    image: "/assets/review-prapti.jpg",
     rating: 5,
-    quote: "I appreciated how honest and unhurried the entire session felt. Instead of pushing a single option, my counsellor laid out fees, university approvals, and career outcomes side by side so I could decide with total clarity.",
-    text: "I appreciated how honest and unhurried the entire session felt. Instead of pushing a single option, my counsellor laid out fees, university approvals, and career outcomes side by side so I could decide with total clarity."
+    quote: "Neetal from MegaRyse guided me throughout my MBA journey. During the initial counselling session, we discussed my current role, professional experience, and future career aspirations. This helped me identify the right specialisation that aligned with my experience and career goals. Throughout the two-year programme, the MegaRyse team provided continuous guidance, timely information, and support at every stage. Their consistent assistance and the right guidance at the right time helped me successfully complete my MBA with flying colours.",
+    text: "Neetal from MegaRyse guided me throughout my MBA journey. During the initial counselling session, we discussed my current role, professional experience, and future career aspirations. This helped me identify the right specialisation that aligned with my experience and career goals. Throughout the two-year programme, the MegaRyse team provided continuous guidance, timely information, and support at every stage. Their consistent assistance and the right guidance at the right time helped me successfully complete my MBA with flying colours."
   }
 ];
 
