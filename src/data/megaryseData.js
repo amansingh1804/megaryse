@@ -80,8 +80,8 @@ export const WHY_CHOOSE_FEATURES = [
     description: "We handle all the paperwork and documentation, making your admission process smooth and hassle-free.",
     link: "/contact",
     linkText: "Get Started",
-    image: "/assets/admission.webp",
-    alt: "Admission consultation with documents and enrollment support"
+    image: "/assets/admission.jpg",
+    alt: "Seamless admission documents, verification shield, gold seal, and fountain pen"
   }
 ];
 
