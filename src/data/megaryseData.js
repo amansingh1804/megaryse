@@ -81,7 +81,7 @@ export const WHY_CHOOSE_FEATURES = [
     link: "/contact",
     linkText: "Get Started",
     image: "/assets/admission.jpg",
-    alt: "Seamless admission documents, verification shield, gold seal, and fountain pen"
+    alt: "Admissions counselor guiding a student through paperwork and enrollment on a laptop"
   }
 ];
 
